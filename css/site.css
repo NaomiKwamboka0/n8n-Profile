@@ -246,3 +246,8 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 @keyframes cat-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.cat{display:none}.contact{padding-bottom:1.6rem}}
 @media print{.cat{display:none!important}}
+
+/* HITL: where a person reviews an agent's work. On the agent card and in its "How it works" panel. */
+.body p.hitl,#dlg-hitl .hitl{font-size:.86rem;line-height:1.5;color:var(--ink);background:var(--card);border-left:3px solid var(--rose);border-radius:0 8px 8px 0;padding:.45rem .65rem}
+.hitl b{font-weight:700;color:var(--navy)}
+#dlg-hitl{margin:.3rem 0 .8rem}

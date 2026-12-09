@@ -27,6 +27,14 @@
     host.appendChild(im);
   }
 
+  // Human-in-the-loop (HITL): written in full, then where a person reviews the work
+  function hitlLine(text) {
+    var p = el('p', 'hitl');
+    p.appendChild(el('b', '', 'Human-in-the-loop (HITL): '));
+    p.appendChild(document.createTextNode(text));
+    return p;
+  }
+
   function card(item, i, kind, foot) {
     var li = el('li');
     var b = el('button', 'card');
@@ -37,6 +45,7 @@
         var body = el('div', 'body');
     body.appendChild(el('h3', '', item.title));
     if (item.line) body.appendChild(el('p', '', item.line));
+    if (kind === 'n8n' && item.hitl) body.appendChild(hitlLine(item.hitl));
     var f = el('div', 'foot');
     f.appendChild(el('span', '', foot || 'Read more'));
     if (kind === 'n8n') f.appendChild(el('span', 'stamp', 'Made in n8n'));
@@ -76,7 +85,11 @@
       (s.notes || []).forEach(function (n) { li.appendChild(el('span', '', n)); });
       steps.appendChild(li);
     });
-    show('dlg-steps-wrap', (item.steps || []).length > 0);
+    var hl = document.getElementById('dlg-hitl');
+    hl.textContent = '';
+    if (kind === 'n8n' && item.hitl) hl.appendChild(hitlLine(item.hitl));
+    hl.hidden = !(kind === 'n8n' && item.hitl);
+    show('dlg-steps-wrap', (item.steps || []).length > 0 || !hl.hidden);
     var act = document.getElementById('dlg-actions');
     act.textContent = '';
     var site = safeUrl(item.site || item.link), gh = safeUrl(item.github);
