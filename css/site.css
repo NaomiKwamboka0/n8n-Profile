@@ -171,48 +171,47 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 .stamp-row{margin-top:1.4rem;text-align:right}
 .stamp-row .stamp{font-size:.72rem;padding:.2rem .6rem}
 
-/* BUSINESS CARD (nude and gold, original design). Sizes use cqw so the whole card scales as one piece. */
-.bwrap{--nude-light:#F5E6D8;--nude:#E8D2B8;--sand:#C9A876;--gold:#C9A227;--gold-soft:#D4AF37;--gold-dark:#8B6914;--bink:#2B1B0E;--bink-soft:#5A4632;display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%}
-.bcard{position:relative;width:100%;max-width:560px;aspect-ratio:1.75/1;perspective:1200px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,0,.2,1)}
-.bcard.flipped{transform:rotateY(180deg)}
-.bface{position:absolute;inset:0;container-type:size;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:linear-gradient(135deg,var(--nude-light) 0%,var(--nude) 60%,#DCC196 100%);box-shadow:0 26px 50px -22px rgba(201,162,39,.55),0 14px 28px -12px rgba(43,27,14,.22),inset 0 0 0 1px rgba(212,175,55,.35);color:var(--bink)}
-.bin{position:absolute;inset:0}
-/* front */
-.bfront::before,.bfront::after{content:"";position:absolute;left:0;right:0;height:1.3cqw;z-index:1}
-.bfront::before{top:0;background:linear-gradient(90deg,var(--gold-dark),var(--gold-soft) 50%,var(--gold-dark))}
-.bfront::after{bottom:0;background:linear-gradient(90deg,var(--gold-dark),var(--gold-soft) 50%,var(--gold-dark))}
-.bmain{position:absolute;left:5cqw;top:5.2cqw;bottom:4.4cqw;width:68cqw;display:flex;flex-direction:column;justify-content:center}
-.blabel{font:600 1.85cqw/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:1.6cqw}
-.bfname{font:600 6.4cqw/1 "Cormorant Garamond",Georgia,serif;color:var(--bink);letter-spacing:.01em}
-.brule{display:block;width:11cqw;height:.55cqw;margin:1.5cqw 0 1.6cqw;background:linear-gradient(90deg,var(--gold-dark),var(--gold-soft))}
-.btitle{font:600 2.6cqw/1.25 Inter,sans-serif;color:var(--bink);margin-bottom:1.3cqw}
-.btagline{font:italic 500 3.1cqw/1.3 "Cormorant Garamond",Georgia,serif;color:var(--bink-soft)}
-.bring{position:absolute;top:5.2cqw;right:5cqw;width:10.4cqw;height:10.4cqw;border:.3cqw solid var(--gold-dark);border-radius:50%;display:grid;place-items:center;font:600 2.4cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:var(--gold-dark);background:rgba(255,250,240,.5)}
-/* back */
-.bback{transform:rotateY(180deg);background:radial-gradient(circle at 50% 50%,var(--nude-light) 0%,#E3C99F 55%,var(--sand) 100%)}
-.bback .bin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5cqw 6cqw}
-.bback::before,.bback::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:84%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dark),transparent)}
-.bback::before{top:3.4cqw}.bback::after{bottom:3.4cqw}
-.bbig{font:600 12cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold-soft),var(--gold-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1.2cqw}
-.bquote{margin:0;max-width:78cqw;position:relative}
-.bmark{display:block;font:600 6cqw/.7 "Cormorant Garamond",Georgia,serif;color:var(--gold);height:3cqw}
-.bquote p{font:italic 500 3.5cqw/1.3 "Cormorant Garamond",Georgia,serif;color:var(--bink)}
-.bquote footer{margin-top:1.2cqw;font:600 1.85cqw/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark)}
-.bslot{margin-top:2.4cqw;padding-top:2cqw;max-width:78cqw;border-top:1px solid rgba(139,105,20,.45);font:600 2cqw/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bink)}
-.bslot:empty{display:none}
-/* buttons */
+/* BUSINESS CARD: soft navy and rose, minimal. Phone first: fills the column, text has a minimum size.
+   Sizes use cqw (card width) with px floors, so the card scales as one piece but never gets too small. */
+.bwrap{--bnavy:#2B4673;--bnavy-ink:#1E3358;--brose:#E9A3B6;--brose-ink:#B8476A;--bpaper:#FBF5F7;display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%;min-width:0}
+.bcard{position:relative;width:100%;max-width:560px;aspect-ratio:1.75/1;min-height:200px;transform-style:preserve-3d;transform:perspective(1400px) rotateY(0);transition:transform .5s cubic-bezier(.25,.8,.25,1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bcard.flipped{transform:perspective(1400px) rotateY(180deg)}
+.bface{position:absolute;inset:0;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;font-family:var(--sans);box-shadow:0 18px 40px -24px rgba(11,36,71,.45),0 0 0 1px rgba(11,36,71,.08)}
+.bin{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,7cqw,40px)}
+/* front: soft navy */
+.bfront{background:var(--bnavy);color:#fff}
+.bfname{font:700 max(22px,6.4cqw)/1.1 var(--serif);color:#fff;letter-spacing:.005em}
+.brule{display:block;width:max(34px,9cqw);height:2px;margin:max(10px,2.4cqw) 0;background:var(--brose);border-radius:2px}
+.btitle{font:600 max(14px,2.9cqw)/1.35 var(--sans);color:var(--brose);letter-spacing:.02em}
+.bline{margin-top:max(6px,1.6cqw);max-width:34ch;font:400 max(14px,2.7cqw)/1.45 var(--sans);color:rgba(255,255,255,.85)}
+/* back: soft paper with navy text */
+.bback{transform:rotateY(180deg);background:var(--bpaper);color:var(--bnavy-ink);box-shadow:0 18px 40px -24px rgba(11,36,71,.45),inset 0 0 0 1px rgba(184,71,106,.18)}
+.bback .bin{justify-content:space-between;gap:10px}
+.blinks{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.blinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 max(12px,2.6cqw);border:1px solid rgba(43,70,115,.3);border-radius:50px;font:600 max(14px,2.6cqw)/1 var(--sans);color:var(--bnavy-ink);text-decoration:none;background:#fff;transition:background .2s,color .2s,border-color .2s}
+.blinks a:hover{background:var(--bnavy);border-color:var(--bnavy);color:#fff}
+.blinks a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.breview{margin:0;padding-top:max(8px,1.6cqw);border-top:1px solid rgba(184,71,106,.3)}
+.breview figcaption{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brose-ink);margin-bottom:5px}
+.breview blockquote{margin:0}
+.breview blockquote p{font:italic 400 max(12.5px,2.3cqw)/1.4 var(--sans);color:var(--bnavy-ink)}
+.bby{margin-top:3px;font:600 12px/1.3 var(--sans);color:#5A6478}
+/* buttons under the card */
 .bbtns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-.bflip{font:600 .74rem Inter,var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark,#8B6914);background:transparent;border:1px solid #8B6914;border-radius:50px;padding:.45rem 1.1rem;cursor:pointer}
-.bflip:hover{background:#8B6914;color:#fff}
+.bflip{min-height:44px;font:600 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:50px;padding:0 1.2rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.bflip:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .bflip:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.bcard:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:14px}
+/* reduced motion: no turning, the faces just swap */
 @media (prefers-reduced-motion:reduce){.bcard{transition:none}}
 @media print{
   body > *:not(main),main > section:not(#about),#about h2,.about-text{display:none!important}
   #about{padding:0}
   .bwrap{width:100mm;display:block}
   .bbtns{display:none}
-  .bcard{display:grid;gap:10mm;width:100mm;max-width:none;aspect-ratio:auto;transform:none!important;transition:none}
-  .bface{position:relative;inset:auto;aspect-ratio:1.75/1;transform:none!important;backface-visibility:visible;-webkit-backface-visibility:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bcard{display:grid;gap:10mm;width:100mm;max-width:none;min-height:0;aspect-ratio:auto;transform:none!important;transition:none}
+  .bface{position:relative;inset:auto;aspect-ratio:1.75/1;transform:none!important;box-shadow:inset 0 0 0 .3mm rgba(11,36,71,.25);backface-visibility:visible;-webkit-backface-visibility:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bface[inert],.bface[aria-hidden="true"]{display:block}
 }
 
 /* PHOTO MOTION: slow drift on card photos, faster zoom on hover. Off for reduced motion. */
