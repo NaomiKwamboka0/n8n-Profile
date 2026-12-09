@@ -17,24 +17,14 @@
     });
   }
   function art(host, item, cls) {
-    host.className = 'art ' + cls;
     var img = safeUrl(item.image) || (/^screenshots\//.test(item.image || '') ? item.image : '');
-    if (img) {
-      var im = el('img');
-      im.src = img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-      im.width = 700; im.height = 400;
-      im.addEventListener('error', function () {
-        im.remove();
-        var b2 = el('span', 'initial', item.title.charAt(0));
-        b2.setAttribute('aria-hidden', 'true');
-        host.appendChild(b2);
-      });
-      host.appendChild(im);
-    } else {
-      var b = el('span', 'initial', item.title.charAt(0));
-      b.setAttribute('aria-hidden', 'true');
-      host.appendChild(b);
-    }
+    host.className = (img ? 'art ' : 'bar ') + cls;
+    if (!img) return;
+    var im = el('img');
+    im.src = img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    im.width = 700; im.height = 400;
+    im.addEventListener('error', function () { host.className = 'bar ' + cls; im.remove(); });
+    host.appendChild(im);
   }
 
   function card(item, i, kind, foot) {
@@ -44,8 +34,7 @@
     b.setAttribute('aria-haspopup', 'dialog');
     var a = el('div');
     art(a, item, 'c' + ((i % 4) + 1));
-    a.appendChild(el('span', 'num', (kind === 'n8n' ? 'n8n ' : '') + String(i + 1).padStart(2, '0')));
-    var body = el('div', 'body');
+        var body = el('div', 'body');
     body.appendChild(el('h3', '', item.title));
     if (item.line) body.appendChild(el('p', '', item.line));
     var f = el('div', 'foot');
@@ -65,7 +54,7 @@
   function openDialog(item, kind, i, opener) {
     lastFocus = opener;
     var host = document.getElementById('dlg-art');
-    host.textContent = ''; art(host, item, 'c' + ((i % 4) + 1)); host.className = 'dlg-art';
+    host.textContent = ''; art(host, item, 'c' + ((i % 4) + 1)); host.className = (host.className.indexOf('art') === 0 ? 'dlg-art' : 'dlg-bar') + ' ' + host.className.split(' ').pop();
     document.getElementById('dlg-kicker').textContent = kind === 'n8n' ? 'n8n work' : 'Project';
     document.getElementById('dlg-title').textContent = item.title;
     document.getElementById('dlg-line').textContent = item.line || '';
@@ -76,6 +65,8 @@
     document.getElementById('dlg-problem').textContent = item.problem || '';
     show('dlg-solution-wrap', !!item.solution);
     document.getElementById('dlg-solution').textContent = item.solution || '';
+    show('dlg-hl-wrap', !!item.highlight);
+    document.getElementById('dlg-hl').textContent = item.highlight || '';
     var steps = document.getElementById('dlg-steps');
     steps.textContent = '';
     (item.steps || []).forEach(function (s) {
