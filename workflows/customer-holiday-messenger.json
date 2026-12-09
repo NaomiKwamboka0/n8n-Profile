@@ -5,5 +5,54 @@
     "AI",
     "WhatsApp"
   ],
-  "nodes": 16
+  "nodes": 16,
+  "problem": "The business owner wanted to send warm personal messages to customers on Kenya public holidays and month starts. Writing a personal message for every customer by hand on those days was impossible. But sending the same message to everyone would feel cheap.",
+  "solution": "I built a system that runs every morning. It checks if today is a special day. If not, it stops. If it is, it reads your customer list and uses AI to write a unique personal WhatsApp message for each person, then sends them all.",
+  "steps": [
+    {
+      "step": "Every morning at 8AM check the date",
+      "notes": [
+        "Is it a Kenya public holiday?",
+        "Is it the 1st of the month?",
+        "Full list of holidays is built in"
+      ]
+    },
+    {
+      "step": "Is today special?",
+      "notes": [
+        "No → system stops",
+        "No messages, no wasted API calls",
+        "Yes → continue"
+      ]
+    },
+    {
+      "step": "Load the customer list",
+      "notes": []
+    },
+    {
+      "step": "For each customer",
+      "notes": [
+        "Give AI their name and the holiday name"
+      ]
+    },
+    {
+      "step": "AI writes a unique message",
+      "notes": [
+        "Warm and natural sounding",
+        "Each customer gets something different",
+        "Uses the actual holiday name"
+      ]
+    },
+    {
+      "step": "Send it on WhatsApp",
+      "notes": []
+    },
+    {
+      "step": "Pause before the next customer",
+      "notes": [
+        "Keeps system running smoothly"
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/3808517/pexels-photo-3808517.jpeg?w=700&q=80"
 }

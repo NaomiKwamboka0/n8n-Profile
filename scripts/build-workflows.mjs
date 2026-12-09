@@ -21,7 +21,11 @@ for (const file of readdirSync(dir).sort()) {
   const nodes = Array.isArray(w.nodes) ? w.nodes.length : (Number.isInteger(w.nodes) ? w.nodes : null);
   const added = w.added || meta.added || '';
   const link = w.link || meta.link || '';
-  list.push({ id: file.replace(/\.json$/, ''), title, line, tools, nodes, added, link });
+  const steps = Array.isArray(w.steps) ? w.steps : [];
+  const image = w.image || meta.image || '';
+  const problem = w.problem || meta.problem || '';
+  const solution = w.solution || meta.solution || '';
+  list.push({ id: file.replace(/\.json$/, ''), title, line, tools, nodes, added, link, problem, solution, steps, image });
 }
 
 // Newest first (by "added" date), then A to Z.

@@ -6,5 +6,44 @@
     "Email",
     "Google Sheets"
   ],
-  "nodes": 13
+  "nodes": 13,
+  "problem": "Finding a flight meant opening Google Flights, searching manually, writing down details, then going to another website to check if it was on time. Multiple steps done manually every single time.",
+  "solution": "I built a system where one click does everything — searches all flights at once, saves them to a spreadsheet, finds the earliest one, checks its live status, and emails you a clean summary.",
+  "steps": [
+    {
+      "step": "One click starts everything",
+      "notes": []
+    },
+    {
+      "step": "Two things happen at same time",
+      "notes": [
+        "Search Google Flights",
+        "Start getting flight data ready"
+      ]
+    },
+    {
+      "step": "Results go two ways at once",
+      "notes": [
+        "Way A → Save every flight option to spreadsheet",
+        "Price, flight number, times all recorded",
+        "Way B → Sort by departure time",
+        "Pick the earliest flight"
+      ]
+    },
+    {
+      "step": "Get live status of the earliest flight",
+      "notes": [
+        "Is it on time? Delayed? Cancelled?"
+      ]
+    },
+    {
+      "step": "Send summary email",
+      "notes": [
+        "Show the earliest flight clearly",
+        "Include the live status",
+        "Format nicely for phone"
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?w=700&q=80"
 }

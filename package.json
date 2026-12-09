@@ -5,6 +5,7 @@
   "description": "Naomi Kwamboka Onyancha portfolio. Plain static site.",
   "scripts": {
     "build": "node scripts/build-workflows.mjs",
-    "start": "node scripts/build-workflows.mjs && npx --yes serve -l 4173 ."
+    "sync": "node scripts/sync-projects.mjs",
+    "start": "node scripts/build-workflows.mjs && python3 -m http.server 4173"
   }
 }

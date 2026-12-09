@@ -5,5 +5,42 @@
     "Google Drive",
     "Google Sheets"
   ],
-  "nodes": 9
+  "nodes": 9,
+  "problem": "Invoices from the billing system needed to be matched to product files in Google Drive and recorded in an inventory spreadsheet. The biggest risk was accidentally recording the same invoice twice. Someone always had to check if an item was already entered before typing it in.",
+  "solution": "I built a system that fetches invoices, reads the current inventory, and scans Google Drive all at the same time. It combines all that information, checks for duplicates, skips anything already done, and only writes the new items.",
+  "steps": [
+    {
+      "step": "Start everything at once",
+      "notes": [
+        "Get invoices from billing",
+        "Read current inventory from sheet",
+        "Scan Google Drive for files",
+        "All three happen together"
+      ]
+    },
+    {
+      "step": "Wait for all three to finish",
+      "notes": [
+        "Don't continue until all data is ready"
+      ]
+    },
+    {
+      "step": "Check each invoice line",
+      "notes": [
+        "Each has a unique code",
+        "The system checks if this code + invoice number",
+        "already exists in inventory",
+        "If yes → skip it",
+        "If no → keep it"
+      ]
+    },
+    {
+      "step": "Write only the new items",
+      "notes": [
+        "Product name, code, invoice number, date",
+        "All recorded cleanly"
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/2088205/pexels-photo-2088205.jpeg?w=700&q=80"
 }

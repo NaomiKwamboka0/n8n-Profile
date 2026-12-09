@@ -5,5 +5,55 @@
     "WhatsApp",
     "Google Sheets"
   ],
-  "nodes": 15
+  "nodes": 15,
+  "problem": "The business was sending invoices by email. Customers weren't opening or reading them. Most customers are on WhatsApp and actually read those messages. Sending invoices manually on WhatsApp took hours and sometimes sent twice by accident.",
+  "solution": "I built a system that watches the sales spreadsheet. When a new sale is recorded, it automatically makes a professional PDF invoice and sends it to the customer on WhatsApp. Then it marks that row as sent so it never sends twice.",
+  "steps": [
+    {
+      "step": "New sale is added to spreadsheet",
+      "notes": [
+        "System notices immediately"
+      ]
+    },
+    {
+      "step": "Check if already sent",
+      "notes": [
+        "If yes → stop, do nothing",
+        "If no → continue"
+      ]
+    },
+    {
+      "step": "Clean up the phone number",
+      "notes": [
+        "Different Kenyan formats get fixed",
+        "0712 becomes 254712",
+        "All variations handled automatically"
+      ]
+    },
+    {
+      "step": "Create an HTML invoice",
+      "notes": [
+        "Built from the sale data"
+      ]
+    },
+    {
+      "step": "Convert to PDF",
+      "notes": [
+        "Professional looking document"
+      ]
+    },
+    {
+      "step": "Send on WhatsApp",
+      "notes": [
+        "Customer gets it directly"
+      ]
+    },
+    {
+      "step": "Mark row as Sent",
+      "notes": [
+        "Prevents sending it again"
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?w=700&q=80"
 }

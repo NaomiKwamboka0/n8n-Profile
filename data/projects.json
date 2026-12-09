@@ -1,7 +1,62 @@
 [
-  { "id": "hatuacare", "title": "HatuaCare", "line": "Open-source tools for nurses on the ward, with voice.", "link": "", "image": "", "confirm": false },
-  { "id": "kardex", "title": "KARDEX", "line": "A nursing record app that is part of HatuaCare.", "link": "https://github.com/NaomiKwamboka0/kardex", "image": "", "confirm": false },
-  { "id": "hatua", "title": "Hatua (The Long View)", "line": "My entry in the African Agentic AI Design Challenge, Education track.", "link": "", "image": "", "confirm": false },
-  { "id": "family-tv", "title": "Family TV", "line": "Open-source TV for Kenyan homes.", "link": "https://github.com/NaomiKwamboka0/family-tv", "image": "", "confirm": false },
-  { "id": "study-notes", "title": "Study Notes", "line": "A local desktop app for Mac and Windows that turns live or recorded classes into notes and a dashboard.", "link": "", "image": "", "confirm": false }
+  {
+    "id": "hatuacare",
+    "title": "HatuaCare",
+    "line": "Open-source tools for nurses on the ward, with voice.",
+    "problem": "I asked seven nurses and midwives about their shifts. Four of the seven spend two hours or more a day on notes, the Kardex and registers.",
+    "solution": "A nurse speaks a patient note in English, Kiswahili or a mix. HatuaCare fills in the Kardex row and works out the early warning score. She checks every box and presses approve. Only then is it saved, in her ward's own Google Sheet.",
+    "tools": ["Voice", "English and Kiswahili", "Google Sheets", "Open source"],
+    "site": "https://hatuacare.vercel.app",
+    "github": "https://github.com/NaomiKwamboka0/hatuacare",
+    "image": "",
+    "confirm": false
+  },
+  {
+    "id": "kardex",
+    "title": "KARDEX",
+    "line": "A nursing record app that is part of HatuaCare.",
+    "problem": "Nursing kardex notes are often incomplete. A 2025 audit of 158 files in three Kenyan county hospitals found that only 11.4% had the nurse's name and signature.",
+    "solution": "A nurse answers three questions for each patient: what did you find, what did you do and how did she respond, and what must the next nurse do. KARDEX adds the time, the shift and her name. Notes go into the ward's Google Sheet and are never deleted.",
+    "tools": ["Three questions", "Voice", "Works offline", "Google Sheets"],
+    "site": "https://kardex-beta.vercel.app",
+    "github": "https://github.com/NaomiKwamboka0/kardex",
+    "image": "",
+    "confirm": false
+  },
+  {
+    "id": "hatua",
+    "title": "Hatua (The Long View)",
+    "line": "My entry in the African Agentic AI Design Challenge, Education track.",
+    "problem": "A junior school teacher needs to see each learner's strengths and struggles across Grades 4 to 9, not only in one term.",
+    "solution": "Hatua is an open-source AI agent. Each claim it makes links to the records behind it, so the teacher can check it. A named teacher must approve a draft before it joins a learner profile. Records stay in local files. All demo data is made up.",
+    "tools": ["AI agent", "English and Kiswahili", "Local files", "Open source"],
+    "site": "https://hatua-six.vercel.app",
+    "github": "https://github.com/NaomiKwamboka0/the-long-view",
+    "image": "",
+    "confirm": false
+  },
+  {
+    "id": "family-tv",
+    "title": "Family TV",
+    "line": "Open-source TV for Kenyan homes.",
+    "problem": "Families want Kenyan TV, live sport, YouTube and games in one place. Parents want to stay in charge of what children watch and for how long.",
+    "solution": "Family TV turns a laptop into a TV for Windows and Mac. Pick a channel with the arrow keys or the mouse. Parents set a PIN, a child profile and a daily play-time limit. It works in English and Kiswahili.",
+    "tools": ["Live TV", "Parent controls", "Games", "Windows and Mac"],
+    "site": "",
+    "github": "https://github.com/NaomiKwamboka0/family-tv",
+    "image": "",
+    "confirm": false
+  },
+  {
+    "id": "study-notes",
+    "title": "Study Notes",
+    "line": "A local desktop app for Mac and Windows that turns live or recorded classes into notes and a dashboard.",
+    "problem": "It is hard to listen to a class and take good notes at the same time.",
+    "solution": "Press start and it listens to the computer's sound. Whisper writes a transcript. When you stop, a local model writes a summary, key points, terms, to-dos and flashcards. Nothing is uploaded; it all stays on your computer.",
+    "tools": ["Whisper", "Ollama", "Flashcards", "Mac and Windows"],
+    "site": "",
+    "github": "https://github.com/NaomiKwamboka0/study-with-me-notetaker",
+    "image": "",
+    "confirm": false
+  }
 ]

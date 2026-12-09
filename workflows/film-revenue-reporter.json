@@ -6,5 +6,78 @@
     "Google Sheets",
     "Slack"
   ],
-  "nodes": 77
+  "nodes": 77,
+  "problem": "The company manages money from different films. Each film has its own contract that says how the money should be split — one film might say 25% to Platform A and 50% to Platform B. When an invoice came in with sales from multiple films, someone had to manually open the right film contracts, read the payment rules, build the right columns in the spreadsheet, and type in all the numbers. One invoice often covered many films. Manual work meant slow and mistakes.",
+  "solution": "I built a system that takes an invoice, finds the right film by looking at the product code, opens the actual film contract to read the payment rules, and then builds and fills the revenue report completely on its own.",
+  "steps": [
+    {
+      "step": "Two things happen at the same time",
+      "notes": [
+        "Fetch invoice from billing system",
+        "Load list of films and their codes"
+      ]
+    },
+    {
+      "step": "Read the invoice",
+      "notes": [
+        "Each line has a unique code that says",
+        "which film the money came from"
+      ]
+    },
+    {
+      "step": "Find the film files in Google Drive",
+      "notes": [
+        "Match each code to the right film folder"
+      ]
+    },
+    {
+      "step": "Check if this invoice was already done",
+      "notes": [
+        "If yes → skip it",
+        "If no → continue"
+      ]
+    },
+    {
+      "step": "Get current currency rates",
+      "notes": [
+        "Convert any non-dollar amounts"
+      ]
+    },
+    {
+      "step": "Open the film contract",
+      "notes": [
+        "Read the payment percentages",
+        "Example: 25% to Platform A, 50% to Platform B"
+      ]
+    },
+    {
+      "step": "Check if a report tab already exists",
+      "notes": [
+        "If no → create it and send notification"
+      ]
+    },
+    {
+      "step": "Build the column names",
+      "notes": [
+        "Only include the payment types that apply",
+        "Leave out any with 0%"
+      ]
+    },
+    {
+      "step": "Create the full data row",
+      "notes": [
+        "Dollar amounts in one column",
+        "Converted amounts in another"
+      ]
+    },
+    {
+      "step": "Write the row into the spreadsheet",
+      "notes": []
+    },
+    {
+      "step": "Send a notification that it's done",
+      "notes": []
+    }
+  ],
+  "image": "https://images.pexels.com/photos/6633450/pexels-photo-6633450.jpeg?w=700&q=80"
 }
