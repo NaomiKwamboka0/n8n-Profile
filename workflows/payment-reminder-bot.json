@@ -45,5 +45,6 @@
       ]
     }
   ],
-  "image": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?w=700&q=80"
+  "image": "img/agents/payment-reminder-bot.jpg",
+  "imageAlt": "AI-generated photo of a phone with a notification beside a small cash tin and a receipt pad"
 }

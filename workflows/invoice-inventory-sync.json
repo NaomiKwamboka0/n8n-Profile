@@ -42,5 +42,6 @@
       ]
     }
   ],
-  "image": "https://images.pexels.com/photos/2088205/pexels-photo-2088205.jpeg?w=700&q=80"
+  "image": "img/agents/invoice-inventory-sync.jpg",
+  "imageAlt": "AI-generated photo of a stock room with boxes, a clipboard and a barcode scanner"
 }

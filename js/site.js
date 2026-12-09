@@ -17,12 +17,12 @@
     });
   }
   function art(host, item, cls) {
-    var img = safeUrl(item.image) || (/^screenshots\//.test(item.image || '') ? item.image : '');
+    var img = safeUrl(item.image) || (/^(screenshots|img\/agents)\/[\w.-]+$/.test(item.image || '') ? item.image : '');
     host.className = (img ? 'art ' : 'bar ') + cls;
     if (!img) return;
     var im = el('img');
-    im.src = img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-    im.width = 700; im.height = 400;
+    im.src = img; im.alt = item.imageAlt || ''; im.loading = 'lazy'; im.decoding = 'async';
+    im.width = 1000; im.height = 429;
     im.addEventListener('error', function () { host.className = 'bar ' + cls; im.remove(); });
     host.appendChild(im);
   }
@@ -155,6 +155,7 @@
     if (e.target.closest('a')) return;
     setFlip(!bcard.classList.contains('flipped'));
   });
+  document.getElementById('bprint').addEventListener('click', function () { window.print(); });
   if (mouse && !reduce) {
     bcard.addEventListener('mouseenter', function () { setFlip(true); });
     bcard.addEventListener('mouseleave', function () { setFlip(false); });

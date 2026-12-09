@@ -45,5 +45,6 @@
       ]
     }
   ],
-  "image": "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?w=700&q=80"
+  "image": "img/agents/flight-finder-and-alert.jpg",
+  "imageAlt": "AI-generated photo of a passenger plane at an airport gate with a passport and a phone on the window ledge"
 }
