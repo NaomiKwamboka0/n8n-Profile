@@ -59,5 +59,7 @@
         "It cannot see YouTube uploads older than 8 days. If a run is missed, run it manually twice or raise the look-back in the Settings step."
       ]
     }
-  ]
+  ],
+  "image": "img/agents/african-films-tracker.jpg",
+  "imageAlt": "AI-generated photo of a desk calendar with a circled date, a film clapperboard and a laptop with a spreadsheet"
 }

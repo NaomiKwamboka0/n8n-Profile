@@ -23,9 +23,10 @@ for (const file of readdirSync(dir).sort()) {
   const link = w.link || meta.link || '';
   const steps = Array.isArray(w.steps) ? w.steps : [];
   const image = w.image || meta.image || '';
+  const imageAlt = w.imageAlt || meta.imageAlt || '';
   const problem = w.problem || meta.problem || '';
   const solution = w.solution || meta.solution || '';
-  list.push({ id: file.replace(/\.json$/, ''), title, line, tools, nodes, added, link, problem, solution, steps, image });
+  list.push({ id: file.replace(/\.json$/, ''), title, line, tools, nodes, added, link, problem, solution, steps, image, imageAlt });
 }
 
 // Newest first (by "added" date), then A to Z.

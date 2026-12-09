@@ -39,5 +39,6 @@
       ]
     }
   ],
-  "image": "https://images.pexels.com/photos/8439675/pexels-photo-8439675.jpeg?w=700&q=80"
+  "image": "img/agents/ai-cv-generator.jpg",
+  "imageAlt": "AI-generated photo of a letter on a desk with crumpled drafts, a pen and a notebook"
 }

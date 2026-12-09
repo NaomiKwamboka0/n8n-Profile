@@ -70,7 +70,8 @@
     ]
    }
   ],
-  "image": ""
+  "image": "img/agents/african-films-tracker.jpg",
+  "imageAlt": "AI-generated photo of a desk calendar with a circled date, a film clapperboard and a laptop with a spreadsheet"
  },
  {
   "id": "ai-cv-generator",
@@ -116,7 +117,8 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/8439675/pexels-photo-8439675.jpeg?w=700&q=80"
+  "image": "img/agents/ai-cv-generator.jpg",
+  "imageAlt": "AI-generated photo of a letter on a desk with crumpled drafts, a pen and a notebook"
  },
  {
   "id": "auto-report-filer",
@@ -176,7 +178,8 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=700&q=80"
+  "image": "",
+  "imageAlt": ""
  },
  {
   "id": "customer-holiday-messenger",
@@ -237,7 +240,8 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/3808517/pexels-photo-3808517.jpeg?w=700&q=80"
+  "image": "img/agents/customer-holiday-messenger.jpg",
+  "imageAlt": "AI-generated photo of a small market stall with bunting and a phone on the counter"
  },
  {
   "id": "film-revenue-reporter",
@@ -323,7 +327,8 @@
     "notes": []
    }
   ],
-  "image": "https://images.pexels.com/photos/6633450/pexels-photo-6633450.jpeg?w=700&q=80"
+  "image": "img/agents/film-revenue-reporter.jpg",
+  "imageAlt": "AI-generated photo of a laptop with a spreadsheet, a contract and a calculator, with empty cinema seats behind"
  },
  {
   "id": "flight-finder-and-alert",
@@ -375,7 +380,8 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?w=700&q=80"
+  "image": "img/agents/flight-finder-and-alert.jpg",
+  "imageAlt": "AI-generated photo of a passenger plane at an airport gate with a passport and a phone on the window ledge"
  },
  {
   "id": "invoice-inventory-sync",
@@ -424,7 +430,8 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/2088205/pexels-photo-2088205.jpeg?w=700&q=80"
+  "image": "img/agents/invoice-inventory-sync.jpg",
+  "imageAlt": "AI-generated photo of a stock room with boxes, a clipboard and a barcode scanner"
  },
  {
   "id": "payment-reminder-bot",
@@ -476,7 +483,8 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?w=700&q=80"
+  "image": "img/agents/payment-reminder-bot.jpg",
+  "imageAlt": "AI-generated photo of a phone with a notification beside a small cash tin and a receipt pad"
  },
  {
   "id": "smart-invoice-currency-converter",
@@ -559,7 +567,8 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=700&q=80"
+  "image": "img/agents/smart-invoice-currency-converter.jpg",
+  "imageAlt": "AI-generated photo of Kenyan shilling and euro notes next to an invoice, a laptop and a calculator"
  },
  {
   "id": "whatsapp-invoice-sender",
@@ -621,6 +630,7 @@
     ]
    }
   ],
-  "image": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?w=700&q=80"
+  "image": "img/agents/whatsapp-invoice-sender.jpg",
+  "imageAlt": "AI-generated photo of a shop counter with a receipt printer, a paper roll and a phone"
  }
 ]

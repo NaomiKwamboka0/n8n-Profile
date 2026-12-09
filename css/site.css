@@ -197,3 +197,13 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 .bflip:hover{background:#8B6914;color:#fff}
 @media (max-width:420px){.bfront{padding:1.1rem 1rem;gap:.8rem}.bmono{width:58px;height:58px;font-size:1.15rem}.bfacts{font-size:.8rem}.bbig{font-size:2.6rem}}
 @media (prefers-reduced-motion:reduce){.bcard{transition:none}}
+
+/* PHOTO MOTION: slow drift on card photos, faster zoom on hover. Off for reduced motion. */
+@keyframes drift-a{from{transform:scale(1.04) translate(-2%,0)}to{transform:scale(1.16) translate(2%,-3%)}}
+@keyframes drift-b{from{transform:scale(1.16) translate(2%,2%)}to{transform:scale(1.04) translate(-2%,0)}}
+@media (prefers-reduced-motion:no-preference){
+  .art img,.dlg-art img{animation:drift-a 14s ease-in-out infinite alternate;will-change:transform}
+  .grid > li:nth-child(even) .art img{animation-name:drift-b;animation-duration:17s}
+  .grid > li:nth-child(3n) .art img{animation-delay:-5s}
+  .card:hover .art img,.card:focus-visible .art img{animation-duration:6s}
+}
