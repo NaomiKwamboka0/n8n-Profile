@@ -224,3 +224,24 @@ dialog .cur-ring,dialog .cur-dot{display:none}
   .grid > li:nth-child(3n) .art img{animation-delay:-5s}
   .card:hover .art img,.card:focus-visible .art img{animation-duration:6s}
 }
+
+/* CAT: a small cat strolls along the bottom of the page. Off for reduced motion and print. */
+.cat{position:fixed;left:0;bottom:4px;width:84px;height:52px;z-index:30;pointer-events:none;animation:cat-walk 90s linear infinite;will-change:transform}
+.cat svg{display:block;overflow:visible}
+@keyframes cat-walk{
+  0%{transform:translateX(-100px) scaleX(1)}
+  45%{transform:translateX(calc(100vw + 20px)) scaleX(1)}
+  50%{transform:translateX(calc(100vw + 20px)) scaleX(-1)}
+  95%{transform:translateX(-100px) scaleX(-1)}
+  100%{transform:translateX(-100px) scaleX(1)}}
+.cat-bob{animation:cat-bob .5s ease-in-out infinite}
+.cat-tail{transform-box:fill-box;transform-origin:90% 90%;animation:cat-tail 1.6s ease-in-out infinite alternate}
+.cat-head{transform-box:fill-box;transform-origin:30% 90%;animation:cat-nod 2.4s ease-in-out infinite}
+.leg{transform-box:fill-box;transform-origin:50% 8%;animation:cat-leg .5s ease-in-out infinite alternate}
+.leg.l2,.leg.l3{animation-direction:alternate-reverse}
+@keyframes cat-leg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes cat-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
+@keyframes cat-tail{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes cat-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.cat{display:none}}
+@media print{.cat{display:none!important}}
