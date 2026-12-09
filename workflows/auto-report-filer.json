@@ -6,5 +6,52 @@
     "Google Sheets",
     "AI"
   ],
-  "nodes": 46
+  "nodes": 46,
+  "problem": "The company got monthly reports from many clients. Each client sent their report in a different format — Excel, PDF, scans, Word docs, all different. Each file had different columns and layouts inside. Someone had to manually open every file, figure out what was in it, and copy the data into the right Google Sheet. This took hours every week and got harder as more clients joined.",
+  "solution": "I built a system that watches a Google Drive folder. When any file lands there, the system instantly downloads it, reads it (even if it's a scan or weird format), uses AI to understand what data is inside, and automatically puts it in the correct spreadsheet. If the spreadsheet doesn't exist yet, it creates it.",
+  "steps": [
+    {
+      "step": "A file lands in Google Drive",
+      "notes": [
+        "System notices immediately"
+      ]
+    },
+    {
+      "step": "File is downloaded and read",
+      "notes": [
+        "Works with PDF, Excel, scans, images"
+      ]
+    },
+    {
+      "step": "AI reads what's inside",
+      "notes": [
+        "Understands the data and column names",
+        "Figures out which client it belongs to"
+      ]
+    },
+    {
+      "step": "Check if the spreadsheet exists",
+      "notes": [
+        "If missing → create it",
+        "If tabs are missing → create those too",
+        "If ready → move to the next step"
+      ]
+    },
+    {
+      "step": "Write the data into the right sheet",
+      "notes": [
+        "Data goes into the right columns",
+        "In the right customer's spreadsheet"
+      ]
+    },
+    {
+      "step": "Process files in small batches",
+      "notes": [
+        "Wait between batches to not overload Google",
+        "RESULT → No manual work. Every file gets to the",
+        "right place automatically."
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=700&q=80"
 }

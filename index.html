@@ -3,72 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naomi Kwamboka Onyancha · Software engineer, Nairobi</title>
-<meta name="description" content="Naomi Kwamboka Onyancha is a software engineer in Nairobi. A problem solver. See her projects and n8n automation work.">
+<title>Naomi Kwamboka Onyancha · Software Engineer, Nairobi</title>
+<meta name="description" content="Naomi Kwamboka Onyancha is a software engineer in Nairobi and a problem solver. See her projects and n8n automation work.">
 <meta name="theme-color" content="#0B2447">
 <meta property="og:title" content="Naomi Kwamboka Onyancha">
 <meta property="og:description" content="Software engineer in Nairobi. A problem solver.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B2447'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23D94F70'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B2447'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Georgia' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<nav class="top" aria-label="Main">
+  <a class="logo" href="#top">Naomi Kwamboka Onyancha</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#n8n">n8n</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#path">Path</a></li>
+    <li><a href="#links">Contact</a></li>
+  </ul>
+</nav>
 
 <header class="hero" id="top">
-  <div class="blob" aria-hidden="true"></div>
-  <p class="eyebrow">Naomi Kwamboka Onyancha · Software engineer · Nairobi</p>
-  <h1 class="big" aria-label="I am a problem solver.">
-    <span class="w" aria-hidden="true"><i>Problem</i></span>
-    <span class="w" aria-hidden="true"><i>solver.</i></span>
-  </h1>
-  <p class="intro">I find what is broken. Then I fix it.</p>
-  <nav class="jump" aria-label="Sections">
-    <a href="#work">Work</a><a href="#n8n">n8n</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="#links">Links</a>
-  </nav>
+  <div class="glow" aria-hidden="true"></div>
+  <p class="role">Software Engineer · Nairobi, Kenya</p>
+  <h1>Naomi<br>Kwamboka<br><em>Onyancha</em></h1>
+  <p class="intro">I am a problem solver.</p>
+  <p class="cta"><a class="btn rose" href="#projects">See my work</a> <a class="btn ghost" href="#links">Get in touch</a></p>
 </header>
 
 <main>
-  <section id="work" aria-labelledby="h-work">
-    <h2 id="h-work" class="label"><span>01</span> Work</h2>
-    <ul class="cards" id="projects"></ul>
-    <noscript><p>Turn on JavaScript to see the project cards.</p></noscript>
+  <section class="sec" id="projects" aria-labelledby="h-projects">
+    <div class="wrap">
+    <p class="tag"><span></span> Projects</p>
+    <h2 id="h-projects">What I <em>built</em></h2>
+    <p class="note">Click a card to read the problem and the solution.</p>
+    <ul class="grid" id="project-grid"></ul>
+    <noscript><p>Please turn on JavaScript to see the projects.</p></noscript>
+    </div>
   </section>
 
-  <section id="n8n" class="dark" aria-labelledby="h-n8n">
-    <h2 id="h-n8n" class="label"><span>02</span> n8n works</h2>
-    <ul class="flows" id="flows"></ul>
-    <p class="status" id="flows-status" role="status"></p>
+  <section class="sec alt" id="n8n" aria-labelledby="h-n8n">
+    <div class="wrap">
+      <p class="tag"><span></span> Automation</p>
+      <h2 id="h-n8n">My <em>n8n</em> works</h2>
+      <p class="note">Click a card to see how it works.</p>
+      <ul class="grid" id="n8n-grid"></ul>
+      <p class="status" id="n8n-status" role="status"></p>
+    </div>
   </section>
 
-  <section id="skills" aria-labelledby="h-skills">
-    <h2 id="h-skills" class="label"><span>03</span> Skills</h2>
-    <ul class="strip">
+  <section class="sec" id="skills" aria-labelledby="h-skills">
+    <div class="wrap">
+    <p class="tag"><span></span> Skills</p>
+    <h2 id="h-skills">What I <em>use</em></h2>
+    <ul class="pills big">
       <li>Python</li><li>AI agents</li><li>n8n automation</li><li>SQL</li><li>GitHub Actions</li>
       <li>Azure DevOps</li><li>Nginx</li><li>Cloudflare</li><li>Prompt engineering</li>
     </ul>
+    </div>
   </section>
 
-  <section id="path" aria-labelledby="h-path">
-    <h2 id="h-path" class="label"><span>04</span> Path</h2>
-    <ol class="line">
-      <li><time>May 2025 – now</time><b>Rushlake Media GmbH</b><span>Automation and AI Systems Engineer · Cologne, remote</span></li>
-      <li><time>Feb 2026 – now</time><b>TriqFlow Results</b><span>Co-founder, Head of Systems and Technical Delivery</span></li>
-      <li><time>Sep 2026 – Mar 2027</time><b>UT Austin McCombs</b><span>Post Graduate Program in AI/ML, Business Applications</span></li>
-      <li><time>2018 – 2023</time><b>Machakos University</b><span>BSc Mathematics and Computer Science</span></li>
-    </ol>
+  <section class="sec alt" id="path" aria-labelledby="h-path">
+    <div class="wrap">
+      <p class="tag"><span></span> Path</p>
+      <h2 id="h-path">Where I <em>work and study</em></h2>
+      <ol class="timeline">
+        <li><time>May 2025 – now</time><h3>Rushlake Media GmbH</h3><p>Automation and AI Systems Engineer · Cologne, remote</p></li>
+        <li><time>Feb 2026 – now</time><h3>TriqFlow Results</h3><p>Co-founder, Head of Systems and Technical Delivery</p></li>
+        <li><time>Sep 2026 – Mar 2027</time><h3>UT Austin McCombs</h3><p>Post Graduate Program in AI/ML, Business Applications</p></li>
+        <li><time>2018 – 2023</time><h3>Machakos University</h3><p>BSc Mathematics and Computer Science</p></li>
+      </ol>
+    </div>
   </section>
 </main>
 
-<footer id="links" class="dark">
-  <h2 class="label"><span>05</span> Say hello</h2>
-  <ul class="big-links">
-    <li><a href="https://github.com/NaomiKwamboka0" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://www.linkedin.com/in/naomi-kwamboka" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
-    <li><a href="mailto:ateidiana@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
-  </ul>
+<footer class="contact" id="links">
+  <div class="glow two" aria-hidden="true"></div>
+  <p class="tag light"><span></span> Contact</p>
+  <h2>Let's <em>talk</em></h2>
+  <p class="cta">
+    <a class="btn rose" href="mailto:ateidiana@gmail.com">Email</a>
+    <a class="btn ghost" href="https://github.com/NaomiKwamboka0" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/naomi-kwamboka" rel="noopener">LinkedIn</a>
+  </p>
   <p class="small">© 2026 Naomi Kwamboka Onyancha · Nairobi, Kenya</p>
 </footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <button class="close" id="dlg-close" aria-label="Close">×</button>
+  <div class="dlg-art" id="dlg-art" aria-hidden="true"></div>
+  <div class="dlg-body">
+    <p class="kicker" id="dlg-kicker"></p>
+    <h3 id="dlg-title"></h3>
+    <p class="lead" id="dlg-line"></p>
+    <ul class="pills" id="dlg-tools"></ul>
+    <div class="block" id="dlg-problem-wrap"><h4>The problem</h4><p id="dlg-problem"></p></div>
+    <div class="block" id="dlg-solution-wrap"><h4>The solution</h4><p id="dlg-solution"></p></div>
+    <div class="block" id="dlg-steps-wrap"><h4>How it works</h4><ol class="steps" id="dlg-steps"></ol></div>
+    <p class="actions" id="dlg-actions"></p>
+  </div>
+</dialog>
 
 <script src="js/site.js" defer></script>
 </body>

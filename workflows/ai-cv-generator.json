@@ -5,5 +5,39 @@
     "AI",
     "Word"
   ],
-  "nodes": 5
+  "nodes": 5,
+  "problem": "The company needed to submit staff CVs for an important proposal. The CVs people had were rough, way too long, written in different styles, and didn't focus on the right experience. Rewriting each one by hand took forever and the results were inconsistent.",
+  "solution": "I built a system where you paste in any rough CV and tell it what job they're applying for. AI rewrites the entire CV professionally, cuts it down to one page, removes anything not relevant, and creates a branded Word document ready to submit.",
+  "steps": [
+    {
+      "step": "Paste in the rough CV and job title",
+      "notes": []
+    },
+    {
+      "step": "AI rewrites it",
+      "notes": [
+        "Keeps only film and media experience",
+        "Cuts everything to one page",
+        "Uses clear professional language",
+        "Says they work at the company"
+      ]
+    },
+    {
+      "step": "Format and structure it",
+      "notes": [
+        "Make sure the format is always the same",
+        "Name, summary, skills, experience, education",
+        "All in the right order"
+      ]
+    },
+    {
+      "step": "Create a Word document",
+      "notes": [
+        "Add company logo and branding",
+        "Use a clean two-column layout",
+        "File is ready to send"
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/8439675/pexels-photo-8439675.jpeg?w=700&q=80"
 }

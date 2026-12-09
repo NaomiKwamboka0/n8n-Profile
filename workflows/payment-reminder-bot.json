@@ -5,5 +5,45 @@
     "WhatsApp",
     "Google Sheets"
   ],
-  "nodes": 10
+  "nodes": 10,
+  "problem": "Chasing customers for unpaid invoices was being done manually. Some customers got too many messages, others got forgotten. The message was always the same whether someone was one day late or three weeks late. There was no record of who was contacted and when.",
+  "solution": "I built a system that runs every morning at 9AM. It reads the list of people who owe money, calculates exactly how overdue each person is, picks the right tone for their situation, sends them a WhatsApp, and records the date in the spreadsheet.",
+  "steps": [
+    {
+      "step": "Every morning at 9AM it starts",
+      "notes": []
+    },
+    {
+      "step": "Read the full debtor list",
+      "notes": []
+    },
+    {
+      "step": "Check each person",
+      "notes": [
+        "Skip if marked Paused or Paid",
+        "Skip if we messaged them in last 3 days",
+        "Count days overdue"
+      ]
+    },
+    {
+      "step": "Pick the right tone",
+      "notes": [
+        "Not due yet → friendly reminder",
+        "Due today → clear and direct",
+        "Few days late → firm",
+        "Very late → urgent"
+      ]
+    },
+    {
+      "step": "Send WhatsApp message",
+      "notes": []
+    },
+    {
+      "step": "Update the sheet",
+      "notes": [
+        "Record the date sent"
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?w=700&q=80"
 }

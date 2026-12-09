@@ -9,7 +9,41 @@
   ],
   "nodes": 5,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "The company needed to submit staff CVs for an important proposal. The CVs people had were rough, way too long, written in different styles, and didn't focus on the right experience. Rewriting each one by hand took forever and the results were inconsistent.",
+  "solution": "I built a system where you paste in any rough CV and tell it what job they're applying for. AI rewrites the entire CV professionally, cuts it down to one page, removes anything not relevant, and creates a branded Word document ready to submit.",
+  "steps": [
+   {
+    "step": "Paste in the rough CV and job title",
+    "notes": []
+   },
+   {
+    "step": "AI rewrites it",
+    "notes": [
+     "Keeps only film and media experience",
+     "Cuts everything to one page",
+     "Uses clear professional language",
+     "Says they work at the company"
+    ]
+   },
+   {
+    "step": "Format and structure it",
+    "notes": [
+     "Make sure the format is always the same",
+     "Name, summary, skills, experience, education",
+     "All in the right order"
+    ]
+   },
+   {
+    "step": "Create a Word document",
+    "notes": [
+     "Add company logo and branding",
+     "Use a clean two-column layout",
+     "File is ready to send"
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/8439675/pexels-photo-8439675.jpeg?w=700&q=80"
  },
  {
   "id": "auto-report-filer",
@@ -22,7 +56,54 @@
   ],
   "nodes": 46,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "The company got monthly reports from many clients. Each client sent their report in a different format — Excel, PDF, scans, Word docs, all different. Each file had different columns and layouts inside. Someone had to manually open every file, figure out what was in it, and copy the data into the right Google Sheet. This took hours every week and got harder as more clients joined.",
+  "solution": "I built a system that watches a Google Drive folder. When any file lands there, the system instantly downloads it, reads it (even if it's a scan or weird format), uses AI to understand what data is inside, and automatically puts it in the correct spreadsheet. If the spreadsheet doesn't exist yet, it creates it.",
+  "steps": [
+   {
+    "step": "A file lands in Google Drive",
+    "notes": [
+     "System notices immediately"
+    ]
+   },
+   {
+    "step": "File is downloaded and read",
+    "notes": [
+     "Works with PDF, Excel, scans, images"
+    ]
+   },
+   {
+    "step": "AI reads what's inside",
+    "notes": [
+     "Understands the data and column names",
+     "Figures out which client it belongs to"
+    ]
+   },
+   {
+    "step": "Check if the spreadsheet exists",
+    "notes": [
+     "If missing → create it",
+     "If tabs are missing → create those too",
+     "If ready → move to the next step"
+    ]
+   },
+   {
+    "step": "Write the data into the right sheet",
+    "notes": [
+     "Data goes into the right columns",
+     "In the right customer's spreadsheet"
+    ]
+   },
+   {
+    "step": "Process files in small batches",
+    "notes": [
+     "Wait between batches to not overload Google",
+     "RESULT → No manual work. Every file gets to the",
+     "right place automatically."
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=700&q=80"
  },
  {
   "id": "customer-holiday-messenger",
@@ -34,7 +115,56 @@
   ],
   "nodes": 16,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "The business owner wanted to send warm personal messages to customers on Kenya public holidays and month starts. Writing a personal message for every customer by hand on those days was impossible. But sending the same message to everyone would feel cheap.",
+  "solution": "I built a system that runs every morning. It checks if today is a special day. If not, it stops. If it is, it reads your customer list and uses AI to write a unique personal WhatsApp message for each person, then sends them all.",
+  "steps": [
+   {
+    "step": "Every morning at 8AM check the date",
+    "notes": [
+     "Is it a Kenya public holiday?",
+     "Is it the 1st of the month?",
+     "Full list of holidays is built in"
+    ]
+   },
+   {
+    "step": "Is today special?",
+    "notes": [
+     "No → system stops",
+     "No messages, no wasted API calls",
+     "Yes → continue"
+    ]
+   },
+   {
+    "step": "Load the customer list",
+    "notes": []
+   },
+   {
+    "step": "For each customer",
+    "notes": [
+     "Give AI their name and the holiday name"
+    ]
+   },
+   {
+    "step": "AI writes a unique message",
+    "notes": [
+     "Warm and natural sounding",
+     "Each customer gets something different",
+     "Uses the actual holiday name"
+    ]
+   },
+   {
+    "step": "Send it on WhatsApp",
+    "notes": []
+   },
+   {
+    "step": "Pause before the next customer",
+    "notes": [
+     "Keeps system running smoothly"
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/3808517/pexels-photo-3808517.jpeg?w=700&q=80"
  },
  {
   "id": "film-revenue-reporter",
@@ -47,7 +177,80 @@
   ],
   "nodes": 77,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "The company manages money from different films. Each film has its own contract that says how the money should be split — one film might say 25% to Platform A and 50% to Platform B. When an invoice came in with sales from multiple films, someone had to manually open the right film contracts, read the payment rules, build the right columns in the spreadsheet, and type in all the numbers. One invoice often covered many films. Manual work meant slow and mistakes.",
+  "solution": "I built a system that takes an invoice, finds the right film by looking at the product code, opens the actual film contract to read the payment rules, and then builds and fills the revenue report completely on its own.",
+  "steps": [
+   {
+    "step": "Two things happen at the same time",
+    "notes": [
+     "Fetch invoice from billing system",
+     "Load list of films and their codes"
+    ]
+   },
+   {
+    "step": "Read the invoice",
+    "notes": [
+     "Each line has a unique code that says",
+     "which film the money came from"
+    ]
+   },
+   {
+    "step": "Find the film files in Google Drive",
+    "notes": [
+     "Match each code to the right film folder"
+    ]
+   },
+   {
+    "step": "Check if this invoice was already done",
+    "notes": [
+     "If yes → skip it",
+     "If no → continue"
+    ]
+   },
+   {
+    "step": "Get current currency rates",
+    "notes": [
+     "Convert any non-dollar amounts"
+    ]
+   },
+   {
+    "step": "Open the film contract",
+    "notes": [
+     "Read the payment percentages",
+     "Example: 25% to Platform A, 50% to Platform B"
+    ]
+   },
+   {
+    "step": "Check if a report tab already exists",
+    "notes": [
+     "If no → create it and send notification"
+    ]
+   },
+   {
+    "step": "Build the column names",
+    "notes": [
+     "Only include the payment types that apply",
+     "Leave out any with 0%"
+    ]
+   },
+   {
+    "step": "Create the full data row",
+    "notes": [
+     "Dollar amounts in one column",
+     "Converted amounts in another"
+    ]
+   },
+   {
+    "step": "Write the row into the spreadsheet",
+    "notes": []
+   },
+   {
+    "step": "Send a notification that it's done",
+    "notes": []
+   }
+  ],
+  "image": "https://images.pexels.com/photos/6633450/pexels-photo-6633450.jpeg?w=700&q=80"
  },
  {
   "id": "flight-finder-and-alert",
@@ -60,7 +263,46 @@
   ],
   "nodes": 13,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "Finding a flight meant opening Google Flights, searching manually, writing down details, then going to another website to check if it was on time. Multiple steps done manually every single time.",
+  "solution": "I built a system where one click does everything — searches all flights at once, saves them to a spreadsheet, finds the earliest one, checks its live status, and emails you a clean summary.",
+  "steps": [
+   {
+    "step": "One click starts everything",
+    "notes": []
+   },
+   {
+    "step": "Two things happen at same time",
+    "notes": [
+     "Search Google Flights",
+     "Start getting flight data ready"
+    ]
+   },
+   {
+    "step": "Results go two ways at once",
+    "notes": [
+     "Way A → Save every flight option to spreadsheet",
+     "Price, flight number, times all recorded",
+     "Way B → Sort by departure time",
+     "Pick the earliest flight"
+    ]
+   },
+   {
+    "step": "Get live status of the earliest flight",
+    "notes": [
+     "Is it on time? Delayed? Cancelled?"
+    ]
+   },
+   {
+    "step": "Send summary email",
+    "notes": [
+     "Show the earliest flight clearly",
+     "Include the live status",
+     "Format nicely for phone"
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?w=700&q=80"
  },
  {
   "id": "invoice-inventory-sync",
@@ -72,7 +314,44 @@
   ],
   "nodes": 9,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "Invoices from the billing system needed to be matched to product files in Google Drive and recorded in an inventory spreadsheet. The biggest risk was accidentally recording the same invoice twice. Someone always had to check if an item was already entered before typing it in.",
+  "solution": "I built a system that fetches invoices, reads the current inventory, and scans Google Drive all at the same time. It combines all that information, checks for duplicates, skips anything already done, and only writes the new items.",
+  "steps": [
+   {
+    "step": "Start everything at once",
+    "notes": [
+     "Get invoices from billing",
+     "Read current inventory from sheet",
+     "Scan Google Drive for files",
+     "All three happen together"
+    ]
+   },
+   {
+    "step": "Wait for all three to finish",
+    "notes": [
+     "Don't continue until all data is ready"
+    ]
+   },
+   {
+    "step": "Check each invoice line",
+    "notes": [
+     "Each has a unique code",
+     "The system checks if this code + invoice number",
+     "already exists in inventory",
+     "If yes → skip it",
+     "If no → keep it"
+    ]
+   },
+   {
+    "step": "Write only the new items",
+    "notes": [
+     "Product name, code, invoice number, date",
+     "All recorded cleanly"
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/2088205/pexels-photo-2088205.jpeg?w=700&q=80"
  },
  {
   "id": "payment-reminder-bot",
@@ -84,7 +363,47 @@
   ],
   "nodes": 10,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "Chasing customers for unpaid invoices was being done manually. Some customers got too many messages, others got forgotten. The message was always the same whether someone was one day late or three weeks late. There was no record of who was contacted and when.",
+  "solution": "I built a system that runs every morning at 9AM. It reads the list of people who owe money, calculates exactly how overdue each person is, picks the right tone for their situation, sends them a WhatsApp, and records the date in the spreadsheet.",
+  "steps": [
+   {
+    "step": "Every morning at 9AM it starts",
+    "notes": []
+   },
+   {
+    "step": "Read the full debtor list",
+    "notes": []
+   },
+   {
+    "step": "Check each person",
+    "notes": [
+     "Skip if marked Paused or Paid",
+     "Skip if we messaged them in last 3 days",
+     "Count days overdue"
+    ]
+   },
+   {
+    "step": "Pick the right tone",
+    "notes": [
+     "Not due yet → friendly reminder",
+     "Due today → clear and direct",
+     "Few days late → firm",
+     "Very late → urgent"
+    ]
+   },
+   {
+    "step": "Send WhatsApp message",
+    "notes": []
+   },
+   {
+    "step": "Update the sheet",
+    "notes": [
+     "Record the date sent"
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?w=700&q=80"
  },
  {
   "id": "smart-invoice-currency-converter",
@@ -96,7 +415,78 @@
   ],
   "nodes": 23,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "Many invoices arrive in different currencies — dollars, pounds, euros. The company tracks all revenue in EUR. The catch is that each invoice has to be converted using the exchange rate from the EXACT day the customer actually paid — not today's rate. Looking up historical rates manually meant opening rate websites one by one. Paid currency APIs solve that but charge per call, and the cost adds up fast across thousands of invoices. On top of that, some invoices were already paid and converted, some were paid but never converted, and some were still unpaid. Without a system, all three got mixed up and tracked wrong.",
+  "solution": "I built a system that opens every title's invoice records, sorts each invoice into one of three groups, and only does work where it's actually needed. For invoices that were paid but never converted, it pulls the exact historical rate from Frankfurter — a free unlimited API that uses the European Central Bank's official daily rates — and writes the EUR amount into the right column based on the film contract's revenue split.",
+  "steps": [
+   {
+    "step": "Open the inventory of all titles",
+    "notes": [
+     "Keep only the ones with an AI tab"
+    ]
+   },
+   {
+    "step": "For each title load three things",
+    "notes": [
+     "The AI Report tab with all invoices",
+     "The Contract tab with revenue split",
+     "All matching invoices from billing system"
+    ]
+   },
+   {
+    "step": "Break down every invoice into one row",
+    "notes": [
+     "Each row carries its own data forward"
+    ]
+   },
+   {
+    "step": "Sort each invoice into a group",
+    "notes": [
+     "A → already paid AND converted → skip",
+     "B → paid with date but no EUR → convert it",
+     "C → marked unpaid → recheck billing"
+    ]
+   },
+   {
+    "step": "For Group B invoices",
+    "notes": [
+     "Call Frankfurter API (FREE, unlimited)",
+     "Use the EXACT payment date as the lookup",
+     "Get the official European Central Bank rate"
+    ]
+   },
+   {
+    "step": "Read the film contract",
+    "notes": [
+     "Find the right revenue share %",
+     "AVOD, SVOD, TVOD, EST all handled"
+    ]
+   },
+   {
+    "step": "Calculate the EUR amount",
+    "notes": [
+     "Original amount x historical rate = EUR",
+     "Formatted with proper currency symbol"
+    ]
+   },
+   {
+    "step": "Write to the right column",
+    "notes": [
+     "Match VOD type to the contract's % column",
+     "Update the Google Sheet automatically"
+    ]
+   },
+   {
+    "step": "For Group C invoices",
+    "notes": [
+     "Recheck billing system status",
+     "Route based on paid status and currency",
+     "RESULT → Every invoice ends up correctly",
+     "documented in EUR using the right rate."
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=700&q=80"
  },
  {
   "id": "whatsapp-invoice-sender",
@@ -108,6 +498,56 @@
   ],
   "nodes": 15,
   "added": "",
-  "link": ""
+  "link": "",
+  "problem": "The business was sending invoices by email. Customers weren't opening or reading them. Most customers are on WhatsApp and actually read those messages. Sending invoices manually on WhatsApp took hours and sometimes sent twice by accident.",
+  "solution": "I built a system that watches the sales spreadsheet. When a new sale is recorded, it automatically makes a professional PDF invoice and sends it to the customer on WhatsApp. Then it marks that row as sent so it never sends twice.",
+  "steps": [
+   {
+    "step": "New sale is added to spreadsheet",
+    "notes": [
+     "System notices immediately"
+    ]
+   },
+   {
+    "step": "Check if already sent",
+    "notes": [
+     "If yes → stop, do nothing",
+     "If no → continue"
+    ]
+   },
+   {
+    "step": "Clean up the phone number",
+    "notes": [
+     "Different Kenyan formats get fixed",
+     "0712 becomes 254712",
+     "All variations handled automatically"
+    ]
+   },
+   {
+    "step": "Create an HTML invoice",
+    "notes": [
+     "Built from the sale data"
+    ]
+   },
+   {
+    "step": "Convert to PDF",
+    "notes": [
+     "Professional looking document"
+    ]
+   },
+   {
+    "step": "Send on WhatsApp",
+    "notes": [
+     "Customer gets it directly"
+    ]
+   },
+   {
+    "step": "Mark row as Sent",
+    "notes": [
+     "Prevents sending it again"
+    ]
+   }
+  ],
+  "image": "https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg?w=700&q=80"
  }
 ]

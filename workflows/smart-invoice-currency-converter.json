@@ -5,5 +5,76 @@
     "Frankfurter API",
     "Google Sheets"
   ],
-  "nodes": 23
+  "nodes": 23,
+  "problem": "Many invoices arrive in different currencies — dollars, pounds, euros. The company tracks all revenue in EUR. The catch is that each invoice has to be converted using the exchange rate from the EXACT day the customer actually paid — not today's rate. Looking up historical rates manually meant opening rate websites one by one. Paid currency APIs solve that but charge per call, and the cost adds up fast across thousands of invoices. On top of that, some invoices were already paid and converted, some were paid but never converted, and some were still unpaid. Without a system, all three got mixed up and tracked wrong.",
+  "solution": "I built a system that opens every title's invoice records, sorts each invoice into one of three groups, and only does work where it's actually needed. For invoices that were paid but never converted, it pulls the exact historical rate from Frankfurter — a free unlimited API that uses the European Central Bank's official daily rates — and writes the EUR amount into the right column based on the film contract's revenue split.",
+  "steps": [
+    {
+      "step": "Open the inventory of all titles",
+      "notes": [
+        "Keep only the ones with an AI tab"
+      ]
+    },
+    {
+      "step": "For each title load three things",
+      "notes": [
+        "The AI Report tab with all invoices",
+        "The Contract tab with revenue split",
+        "All matching invoices from billing system"
+      ]
+    },
+    {
+      "step": "Break down every invoice into one row",
+      "notes": [
+        "Each row carries its own data forward"
+      ]
+    },
+    {
+      "step": "Sort each invoice into a group",
+      "notes": [
+        "A → already paid AND converted → skip",
+        "B → paid with date but no EUR → convert it",
+        "C → marked unpaid → recheck billing"
+      ]
+    },
+    {
+      "step": "For Group B invoices",
+      "notes": [
+        "Call Frankfurter API (FREE, unlimited)",
+        "Use the EXACT payment date as the lookup",
+        "Get the official European Central Bank rate"
+      ]
+    },
+    {
+      "step": "Read the film contract",
+      "notes": [
+        "Find the right revenue share %",
+        "AVOD, SVOD, TVOD, EST all handled"
+      ]
+    },
+    {
+      "step": "Calculate the EUR amount",
+      "notes": [
+        "Original amount x historical rate = EUR",
+        "Formatted with proper currency symbol"
+      ]
+    },
+    {
+      "step": "Write to the right column",
+      "notes": [
+        "Match VOD type to the contract's % column",
+        "Update the Google Sheet automatically"
+      ]
+    },
+    {
+      "step": "For Group C invoices",
+      "notes": [
+        "Recheck billing system status",
+        "Route based on paid status and currency",
+        "RESULT → Every invoice ends up correctly",
+        "documented in EUR using the right rate."
+      ]
+    }
+  ],
+  "image": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?w=700&q=80"
 }
