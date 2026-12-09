@@ -127,16 +127,9 @@ body.lock{overflow:hidden}
 
 /* ABOUT */
 .about{display:grid;gap:1.4rem;margin-top:1.2rem}
-@media (min-width:760px){.about{grid-template-columns:1.5fr 1fr;gap:2.4rem;align-items:start}}
+@media (min-width:860px){.about{grid-template-columns:1.1fr 1fr;gap:2.4rem;align-items:center}}
 .about-text p{color:var(--mute);margin-bottom:.8rem;max-width:36rem}
 .about-text .lead-big{font:600 clamp(1.1rem,2.6vw,1.3rem)/1.5 var(--serif);color:var(--navy)}
-.about-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-.photo{flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;background:var(--navy);display:grid;place-items:center;border:3px solid var(--pink)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo img[hidden]{display:none}
-.photo .mono{font:700 1.5rem var(--serif);font-style:italic;color:var(--pink);letter-spacing:.02em}
-.facts{display:grid;gap:.15rem;font-size:.9rem;color:var(--mute);flex:1;min-width:11rem}
-.facts b{color:var(--navy)}
 
 /* EXTRA EFFECTS (JS adds the classes, so with no JS everything just shows) */
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:0 50%;z-index:300;pointer-events:none}
@@ -171,9 +164,36 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 .skillgrid{display:grid;gap:1.1rem;margin-top:1.1rem}
 @media (min-width:700px){.skillgrid{grid-template-columns:repeat(2,1fr);gap:1.3rem 2rem}}
 .skillgrid h3{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:.45rem}
-.timeline h3 a,.facts a{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}
-.timeline h3 a:hover,.facts a:hover{color:var(--rose-dark)}
+.timeline h3 a{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}
+.timeline h3 a:hover{color:var(--rose-dark)}
 .stamp{display:inline-block;font:700 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rose-dark);border:1.5px solid var(--rose);border-radius:6px;padding:.12rem .45rem;transform:rotate(-3deg);white-space:nowrap}
 .foot .stamp{margin-left:auto;margin-right:.6rem}
 .stamp-row{margin-top:1.4rem;text-align:right}
 .stamp-row .stamp{font-size:.72rem;padding:.2rem .6rem}
+
+/* BUSINESS CARD (nude and gold, like her business card repo) */
+.bwrap{--nude-light:#F5E6D8;--gold:#C9A227;--gold-soft:#D4AF37;--gold-dark:#8B6914;--bink:#2B1B0E;--bink-soft:#5A4632;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.bcard{position:relative;width:100%;max-width:440px;aspect-ratio:1.75/1;perspective:1200px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.bcard.flipped{transform:rotateY(180deg)}
+.bface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#F8EFE3 0%,#ECDABF 55%,#DCC196 100%);box-shadow:0 26px 50px -22px rgba(139,105,20,.45),0 14px 28px -12px rgba(43,27,14,.25),inset 0 0 0 1px rgba(212,175,55,.3);color:var(--bink)}
+.bfront{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.1rem;padding:1.4rem 1.5rem}
+.bfront::before,.bfront::after{content:"";position:absolute;left:0;right:0;height:4px}
+.bfront::before{top:0;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold-soft) 50%,var(--gold) 80%,transparent)}
+.bfront::after{bottom:0;background:linear-gradient(90deg,transparent,var(--gold-dark) 20%,var(--gold) 50%,var(--gold-dark) 80%,transparent)}
+.bmono{width:76px;height:76px;border:1.5px solid var(--gold-dark);border-radius:50%;display:grid;place-items:center;font:600 1.5rem "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:var(--gold-dark);background:rgba(255,250,240,.45)}
+.bfacts{display:grid;gap:.5rem;font:500 .9rem/1.3 var(--sans);color:var(--bink)}
+.bfacts li{display:flex;align-items:center;gap:.6rem}
+.bfacts li::before{content:"";flex:none;width:.55rem;height:.55rem;border-radius:50%;background:linear-gradient(135deg,var(--gold-soft),var(--gold-dark))}
+.bfacts a{color:var(--bink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.bfacts a:hover{color:var(--gold-dark)}
+.bback{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.4rem;background:radial-gradient(circle at 50% 50%,#F8EFE3 0%,#D9BF8F 100%)}
+.bback::before,.bback::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dark),transparent)}
+.bback::before{top:18px}.bback::after{bottom:18px}
+.bbig{font:600 3.4rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold-soft),var(--gold-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.bname{font:600 1rem "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bink);margin-bottom:.3rem}
+.btag{font:italic 500 1rem "Cormorant Garamond",Georgia,serif;color:var(--bink-soft)}
+.blink{margin-top:.5rem;font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8B6914;text-decoration:underline;text-underline-offset:3px}
+.bflip{font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark,#8B6914);background:transparent;border:1px solid #8B6914;border-radius:50px;padding:.4rem 1rem;cursor:pointer}
+.bflip:hover{background:#8B6914;color:#fff}
+@media (max-width:420px){.bfront{padding:1.1rem 1rem;gap:.8rem}.bmono{width:58px;height:58px;font-size:1.15rem}.bfacts{font-size:.8rem}.bbig{font-size:2.6rem}}
+@media (prefers-reduced-motion:reduce){.bcard{transition:none}}
