@@ -152,28 +152,8 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Business card: flips when the cursor moves onto it (mouse), and on click, tap or the Flip button
-  var bcard = document.getElementById('bcard'), bfront = document.getElementById('bfront'),
-      bback = document.getElementById('bback'), bflip = document.getElementById('bflip');
-  function setFlip(on) {
-    bcard.classList.toggle('flipped', on);
-    bfront.inert = on; bback.inert = !on;
-    bback.setAttribute('aria-hidden', on ? 'false' : 'true');
-    bfront.setAttribute('aria-hidden', on ? 'true' : 'false');
-    bflip.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  setFlip(false);
-  bflip.addEventListener('click', function () { setFlip(!bcard.classList.contains('flipped')); });
-  bcard.addEventListener('click', function (e) {
-    if (e.target.closest('a')) return;
-    setFlip(!bcard.classList.contains('flipped'));
-  });
+  // Business card: one face, no flip. The Print card button prints it.
   document.getElementById('bprint').addEventListener('click', function () { window.print(); });
-  if (mouse && !reduce) {
-    bcard.addEventListener('mouseenter', function () { setFlip(true); });
-    bcard.addEventListener('mouseleave', function () { setFlip(false); });
-  }
-
   if (!reduce) {
     // Scroll progress line + active nav link
     var bar = document.getElementById('progress');

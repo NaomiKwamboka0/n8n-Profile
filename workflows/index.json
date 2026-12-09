@@ -3,7 +3,7 @@
   "id": "african-films-tracker",
   "title": "African Films Tracker",
   "line": "Every Monday it finds new African feature films and adds them to a sheet.",
-  "hitl": "A person checks the new rows in \"Films data\" each Monday.",
+  "hitl": "A person checks the new rows in \"Films data\" every Monday.",
   "tools": [
    "TMDb",
    "Wikidata",
@@ -126,7 +126,7 @@
   "id": "auto-report-filer",
   "title": "Auto Report Filer",
   "line": "Reads client reports in any format and files the data in the right sheet.",
-  "hitl": "A person checks the filed data in the sheet before it is used.",
+  "hitl": "A person checks the filed data in the sheet before anyone uses it.",
   "tools": [
    "Google Drive",
    "Google Sheets",
@@ -251,7 +251,7 @@
   "id": "film-revenue-reporter",
   "title": "Film Revenue Reporter",
   "line": "Reads a film contract, works out the split, and fills the revenue report.",
-  "hitl": "A person checks the report after the \"done\" notification, before it is shared.",
+  "hitl": "A person checks the report once the done message arrives, before it is shared.",
   "tools": [
    "Google Drive",
    "Google Sheets",
@@ -339,7 +339,7 @@
   "id": "flight-finder-and-alert",
   "title": "Flight Finder and Alert",
   "line": "Finds flights, picks the earliest, checks its status, and emails a summary.",
-  "hitl": "A person reads the summary email and chooses the flight. Nothing is booked automatically.",
+  "hitl": "A person reads the summary email and picks the flight. Nothing is booked automatically.",
   "tools": [
    "Google Flights",
    "Email",
