@@ -228,11 +228,12 @@ dialog .cur-ring,dialog .cur-dot{display:none}
   .card:hover .art img,.card:focus-visible .art img{animation-duration:6s}
 }
 
-/* CAT: walks in its own strip at the very bottom of the footer, below all text, so it never covers words.
-   Off for reduced motion and print. */
-.contact{padding-bottom:calc(1.6rem + 60px)}
-.contact .cat{position:absolute;left:0;bottom:4px;margin:0;max-width:none;width:84px;height:52px;z-index:30;pointer-events:none;animation:cat-walk 90s linear infinite;will-change:transform}
-.cat svg{display:block;overflow:visible}
+/* CAT: walks along the bottom of the screen, in a strip of its own. The page scrolls above the strip,
+   so the cat never covers text. Off in print; still (not walking) for reduced motion. */
+body{padding-bottom:46px}
+.catlane{position:fixed;left:0;right:0;bottom:0;height:46px;z-index:30;pointer-events:none;overflow:hidden;background:var(--paper);border-top:1px solid var(--line)}
+.cat{position:absolute;left:0;bottom:2px;width:67px;height:42px;animation:cat-walk 90s linear infinite;will-change:transform}
+.cat svg{display:block;overflow:visible;width:100%;height:100%}
 @keyframes cat-walk{
   0%{transform:translateX(-100px) scaleX(1)}
   45%{transform:translateX(calc(100vw + 20px)) scaleX(1)}
@@ -248,8 +249,8 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 @keyframes cat-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
 @keyframes cat-tail{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
 @keyframes cat-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.cat{display:none}.contact{padding-bottom:1.6rem}}
-@media print{.cat{display:none!important}}
+@media (prefers-reduced-motion:reduce){.cat,.cat *{animation:none!important}.cat{left:auto;right:16px}}
+@media print{.catlane{display:none!important}body{padding-bottom:0}}
 
 /* HITL: where a person reviews an agent's work. On the agent card and in its "How it works" panel. */
 .body p.hitl,#dlg-hitl .hitl{font-size:.86rem;line-height:1.5;color:var(--ink);background:var(--card);border-left:3px solid var(--rose);border-radius:0 8px 8px 0;padding:.45rem .65rem}

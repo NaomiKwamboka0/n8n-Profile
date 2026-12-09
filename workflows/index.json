@@ -188,7 +188,7 @@
   "id": "customer-holiday-messenger",
   "title": "Customer Holiday Messenger",
   "line": "Writes a personal WhatsApp message for each customer on Kenya holidays.",
-  "hitl": "",
+  "hitl": "The owner reviews the draft message before it is sent, and can edit it.",
   "tools": [
    "AI",
    "WhatsApp"
@@ -444,7 +444,7 @@
   "id": "payment-reminder-bot",
   "title": "Payment Reminder Bot",
   "line": "Sends a WhatsApp payment reminder each morning, in the right tone.",
-  "hitl": "",
+  "hitl": "The owner reviews the draft reminder before it is sent, and can edit it.",
   "tools": [
    "WhatsApp",
    "Google Sheets"
@@ -583,7 +583,7 @@
   "id": "whatsapp-invoice-sender",
   "title": "WhatsApp Invoice Sender",
   "line": "Sends a PDF invoice to the customer on WhatsApp after each sale.",
-  "hitl": "",
+  "hitl": "The owner reviews the draft before the invoice is sent, and can edit it.",
   "tools": [
    "WhatsApp",
    "Google Sheets"
