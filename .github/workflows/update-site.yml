@@ -1,0 +1,51 @@
+name: Update site data
+on:
+  schedule:
+    - cron: '17 3 * * *'      # every day
+  push:
+    branches: [main]
+  workflow_dispatch:           # run by hand from the Actions tab
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_OWNER: ${{ github.repository_owner }}
+      GH_REPO: ${{ github.event.repository.name }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild the n8n works list
+        run: node scripts/build-workflows.mjs
+      - name: Find public repos with the topic portfolio
+        run: node scripts/sync-projects.mjs
+      - name: Commit to main if anything changed
+        id: commit
+        run: |
+          git add workflows/index.json data/projects.auto.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update site data"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Ask GitHub Pages to rebuild (a push by the Action does not always trigger it)
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

@@ -104,9 +104,31 @@
   document.getElementById('dlg-close').addEventListener('click', closeDialog);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDialog(); });
 
-  load('data/projects.json').then(function (items) {
+  // Hand-written cards (data/projects.json) always win. Cards found on GitHub
+  // (data/projects.auto.json) only fill empty fields, or add new cards at the end.
+  function key(p) {
+    var g = String(p.github || '').toLowerCase().replace(/\/$/, '').split('/').pop();
+    return g || String(p.id || '').toLowerCase();
+  }
+  function merge(hand, auto) {
+    var out = hand.map(function (h) { return Object.assign({}, h); });
+    var seen = {};
+    out.forEach(function (h) { seen[key(h)] = h; });
+    auto.forEach(function (a) {
+      var h = seen[key(a)];
+      if (!h) { out.push(a); return; }
+      ['line', 'site', 'github'].forEach(function (f) { if (!h[f] && a[f]) h[f] = a[f]; });
+      if ((!h.tools || !h.tools.length) && a.tools) h.tools = a.tools;
+    });
+    return out;
+  }
+  Promise.all([
+    load('data/projects.json'),
+    load('data/projects.auto.json').catch(function () { return []; })
+  ]).then(function (r) {
+    var items = merge(r[0], r[1]);
     var ul = document.getElementById('project-grid');
-    items.forEach(function (p, i) { ul.appendChild(card(p, i, 'project', 'Problem and solution')); });
+    items.forEach(function (p, i) { ul.appendChild(card(p, i, 'project', p.problem ? 'Problem and solution' : 'Read more')); });
   }).catch(function () {
     document.getElementById('project-grid').appendChild(el('li', '', 'Projects could not load.'));
   });
