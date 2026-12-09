@@ -24,6 +24,7 @@ It rebuilds `workflows/index.json` and `data/projects.auto.json`, commits to `ma
 - `data/projects.json`: your cards, with your own problem and solution text, tools, links and `image`. Your text always wins over anything found on GitHub.
 - A repo found only on GitHub shows its GitHub description and is marked `"confirm": true`. To check it, copy it into `data/projects.json`, write your lines, and set `"confirm": false`.
 - `screenshots/`: put a PNG here and set `image` for that card.
+- `images/naomi.jpg`: your profile photo for the About section. Until you add it, a round "NKO" monogram shows.
 - The files in `workflows/*.json`, except `workflows/index.json`.
 
 Generated files, do not edit: `workflows/index.json`, `data/projects.auto.json`.

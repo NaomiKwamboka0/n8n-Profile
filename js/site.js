@@ -132,4 +132,95 @@
     });
     status.textContent = items.length + ' n8n works';
   }).catch(function () { status.textContent = 'The n8n list could not load.'; });
+
+  // ---------- Effects (all off for reduced motion; cursor only for a real mouse) ----------
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Profile photo: show images/naomi.jpg if it exists, else the NKO monogram
+  var photo = document.getElementById('photo'), fb = document.getElementById('photo-fallback');
+  function noPhoto() { photo.hidden = true; fb.hidden = false; }
+  if (photo.complete && photo.naturalWidth === 0) noPhoto();
+  photo.addEventListener('error', noPhoto);
+
+  if (!reduce) {
+    // Scroll progress line + active nav link
+    var bar = document.getElementById('progress');
+    var links = [].slice.call(document.querySelectorAll('.top ul a'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var tick = false;
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
+      var cur = -1;
+      secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top < window.innerHeight * 0.35) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+      tick = false;
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    // Fade up on scroll
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('fx');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      var watch = function () {
+        [].slice.call(document.querySelectorAll('.sec h2, .sec .note, .about, .grid > li, .pills li, .timeline li')).forEach(function (n) {
+          if (!n.classList.contains('reveal')) { n.classList.add('reveal'); io.observe(n); }
+        });
+      };
+      watch();
+      // cards are added after the data loads
+      new MutationObserver(watch).observe(document.querySelector('main'), { childList: true, subtree: true });
+    }
+  }
+
+  if (mouse && !reduce) {
+    // Dot + ring that follow the mouse. The normal cursor stays visible.
+    var dot = el('div', 'cur-dot'), ring = el('div', 'cur-ring'), label = el('span', '', 'View');
+    dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+    ring.appendChild(label);
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    var mx = 0, my = 0, rx = 0, ry = 0, started = false;
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      if (!started) { started = true; rx = mx; ry = my; document.documentElement.classList.add('cur-on'); }
+      var t = e.target.closest ? e.target.closest('.card, a, button, .btn, .pills li') : null;
+      var isCard = t && t.classList.contains('card');
+      ring.classList.toggle('view', !!isCard);
+      ring.classList.toggle('link', !!t && !isCard);
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { document.documentElement.classList.remove('cur-on'); started = false; });
+    (function loop() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      requestAnimationFrame(loop);
+    })();
+
+    // Card glow + light tilt; buttons pull toward the cursor
+    document.documentElement.classList.add('fx-tilt');
+    document.addEventListener('mousemove', function (e) {
+      var c = e.target.closest && e.target.closest('.card');
+      if (c) {
+        var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+        c.style.setProperty('--ry', ((x / r.width - 0.5) * 5).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((0.5 - y / r.height) * 5).toFixed(2) + 'deg');
+      }
+      var b = e.target.closest && e.target.closest('.btn');
+      if (b) {
+        var br = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - br.left - br.width / 2) * 0.15).toFixed(1) + 'px,' + ((e.clientY - br.top - br.height / 2) * 0.25).toFixed(1) + 'px)';
+      }
+    }, { passive: true });
+    document.addEventListener('mouseout', function (e) {
+      var c = e.target.closest && e.target.closest('.card');
+      if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }
+      var b = e.target.closest && e.target.closest('.btn');
+      if (b && !b.contains(e.relatedTarget)) b.style.transform = '';
+    });
+  }
 })();
