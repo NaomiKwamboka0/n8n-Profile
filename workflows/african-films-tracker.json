@@ -1,7 +1,7 @@
 {
   "title": "African Films Tracker",
   "line": "Every Monday it finds new African feature films and adds them to a sheet.",
-  "hitl": "A person checks the new rows in \"Films data\" each Monday.",
+  "hitl": "A person checks the new rows in \"Films data\" every Monday.",
   "tools": ["TMDb", "Wikidata", "YouTube", "Google Sheets"],
   "added": "2026-12-09",
   "solution": "Every Monday at 08:00 (Nairobi), n8n looks for African feature films released or announced from 1 Jan 2024 to 31 Dec 2027. It checks three places, keeps only films that pass the rules, and adds the new ones to the \"Films data\" tab. It never changes or deletes a film already in the sheet. Every other tab is a formula over \"Films data\". It uses fixed rules only, with no AI guessing.",
