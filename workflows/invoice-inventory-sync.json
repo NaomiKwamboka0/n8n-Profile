@@ -1,0 +1,9 @@
+{
+  "title": "Invoice Inventory Sync",
+  "line": "Matches invoices to products and never records the same one twice.",
+  "tools": [
+    "Google Drive",
+    "Google Sheets"
+  ],
+  "nodes": 9
+}

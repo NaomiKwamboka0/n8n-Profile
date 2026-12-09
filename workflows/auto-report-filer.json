@@ -1,0 +1,10 @@
+{
+  "title": "Auto Report Filer",
+  "line": "Reads client reports in any format and files the data in the right sheet.",
+  "tools": [
+    "Google Drive",
+    "Google Sheets",
+    "AI"
+  ],
+  "nodes": 46
+}

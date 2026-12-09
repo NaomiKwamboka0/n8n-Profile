@@ -1,0 +1,113 @@
+[
+ {
+  "id": "ai-cv-generator",
+  "title": "AI CV Generator",
+  "line": "Rewrites a rough CV with AI into a one page Word document.",
+  "tools": [
+   "AI",
+   "Word"
+  ],
+  "nodes": 5,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "auto-report-filer",
+  "title": "Auto Report Filer",
+  "line": "Reads client reports in any format and files the data in the right sheet.",
+  "tools": [
+   "Google Drive",
+   "Google Sheets",
+   "AI"
+  ],
+  "nodes": 46,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "customer-holiday-messenger",
+  "title": "Customer Holiday Messenger",
+  "line": "Writes a personal WhatsApp message for each customer on Kenya holidays.",
+  "tools": [
+   "AI",
+   "WhatsApp"
+  ],
+  "nodes": 16,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "film-revenue-reporter",
+  "title": "Film Revenue Reporter",
+  "line": "Reads a film contract, works out the split, and fills the revenue report.",
+  "tools": [
+   "Google Drive",
+   "Google Sheets",
+   "Slack"
+  ],
+  "nodes": 77,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "flight-finder-and-alert",
+  "title": "Flight Finder and Alert",
+  "line": "Finds flights, picks the earliest, checks its status, and emails a summary.",
+  "tools": [
+   "Google Flights",
+   "Email",
+   "Google Sheets"
+  ],
+  "nodes": 13,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "invoice-inventory-sync",
+  "title": "Invoice Inventory Sync",
+  "line": "Matches invoices to products and never records the same one twice.",
+  "tools": [
+   "Google Drive",
+   "Google Sheets"
+  ],
+  "nodes": 9,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "payment-reminder-bot",
+  "title": "Payment Reminder Bot",
+  "line": "Sends a WhatsApp payment reminder each morning, in the right tone.",
+  "tools": [
+   "WhatsApp",
+   "Google Sheets"
+  ],
+  "nodes": 10,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "smart-invoice-currency-converter",
+  "title": "Smart Invoice Currency Converter",
+  "line": "Converts invoices to EUR using the exchange rate from the day paid.",
+  "tools": [
+   "Frankfurter API",
+   "Google Sheets"
+  ],
+  "nodes": 23,
+  "added": "",
+  "link": ""
+ },
+ {
+  "id": "whatsapp-invoice-sender",
+  "title": "WhatsApp Invoice Sender",
+  "line": "Sends a PDF invoice to the customer on WhatsApp after each sale.",
+  "tools": [
+   "WhatsApp",
+   "Google Sheets"
+  ],
+  "nodes": 15,
+  "added": "",
+  "link": ""
+ }
+]

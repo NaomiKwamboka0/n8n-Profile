@@ -1,0 +1,10 @@
+{
+  "title": "Flight Finder and Alert",
+  "line": "Finds flights, picks the earliest, checks its status, and emails a summary.",
+  "tools": [
+    "Google Flights",
+    "Email",
+    "Google Sheets"
+  ],
+  "nodes": 13
+}

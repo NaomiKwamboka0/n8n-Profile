@@ -1,0 +1,7 @@
+[
+  { "id": "hatuacare", "title": "HatuaCare", "line": "Open-source tools for nurses on the ward, with voice.", "link": "", "image": "", "confirm": false },
+  { "id": "kardex", "title": "KARDEX", "line": "A nursing record app that is part of HatuaCare.", "link": "https://github.com/NaomiKwamboka0/kardex", "image": "", "confirm": false },
+  { "id": "hatua", "title": "Hatua (The Long View)", "line": "My entry in the African Agentic AI Design Challenge, Education track.", "link": "", "image": "", "confirm": false },
+  { "id": "family-tv", "title": "Family TV", "line": "Open-source TV for Kenyan homes.", "link": "https://github.com/NaomiKwamboka0/family-tv", "image": "", "confirm": false },
+  { "id": "study-notes", "title": "Study Notes", "line": "A local desktop app for Mac and Windows that turns live or recorded classes into notes and a dashboard.", "link": "", "image": "", "confirm": false }
+]

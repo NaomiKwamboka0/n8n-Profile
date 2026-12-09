@@ -1,0 +1,9 @@
+{
+  "title": "Customer Holiday Messenger",
+  "line": "Writes a personal WhatsApp message for each customer on Kenya holidays.",
+  "tools": [
+    "AI",
+    "WhatsApp"
+  ],
+  "nodes": 16
+}
