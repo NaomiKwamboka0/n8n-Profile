@@ -1,6 +1,7 @@
 {
   "title": "Payment Reminder Bot",
   "line": "Sends a WhatsApp payment reminder each morning, in the right tone.",
+  "hitl": "",
   "tools": [
     "WhatsApp",
     "Google Sheets"

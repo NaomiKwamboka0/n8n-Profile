@@ -1,6 +1,7 @@
 {
   "title": "Film Revenue Reporter",
   "line": "Reads a film contract, works out the split, and fills the revenue report.",
+  "hitl": "A person checks the report after the \"done\" notification, before it is shared.",
   "tools": [
     "Google Drive",
     "Google Sheets",

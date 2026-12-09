@@ -1,6 +1,7 @@
 {
   "title": "Invoice Inventory Sync",
   "line": "Matches invoices to products and never records the same one twice.",
+  "hitl": "A person checks the new inventory rows before they are used.",
   "tools": [
     "Google Drive",
     "Google Sheets"

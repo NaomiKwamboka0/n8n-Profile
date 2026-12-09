@@ -1,6 +1,7 @@
 {
   "title": "Smart Invoice Currency Converter",
   "line": "Converts invoices to EUR using the exchange rate from the day paid.",
+  "hitl": "A person checks the EUR amounts before they go into a report.",
   "tools": [
     "Frankfurter API",
     "Google Sheets"

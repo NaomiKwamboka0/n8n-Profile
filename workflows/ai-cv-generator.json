@@ -1,6 +1,7 @@
 {
   "title": "AI CV Generator",
   "line": "Rewrites a rough CV with AI into a one page Word document.",
+  "hitl": "A person reads the CV before it is sent.",
   "tools": [
     "AI",
     "Word"
