@@ -39,7 +39,7 @@ a{color:inherit}
   .glow,.role,.hero h1,.intro,.cta{animation:none;opacity:1}
   html{scroll-behavior:auto}}
 
-.btn{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:50px;font:700 .85rem var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn{transition:transform .15s,background .2s,border-color .2s;display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:50px;font:700 .85rem var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.rose{background:var(--rose);color:#fff}
 .btn.rose:hover{background:var(--rose-dark)}
 .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
@@ -124,3 +124,45 @@ dialog::backdrop{background:rgba(11,36,71,.75)}
 .steps span{display:block;font-size:.86rem;color:var(--mute)}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
 body.lock{overflow:hidden}
+
+/* ABOUT */
+.about{display:grid;gap:1.4rem;margin-top:1.2rem}
+@media (min-width:760px){.about{grid-template-columns:1.5fr 1fr;gap:2.4rem;align-items:start}}
+.about-text p{color:var(--mute);margin-bottom:.8rem;max-width:36rem}
+.about-text .lead-big{font:600 clamp(1.1rem,2.6vw,1.3rem)/1.5 var(--serif);color:var(--navy)}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.photo{flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;background:var(--navy);display:grid;place-items:center;border:3px solid var(--pink)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo img[hidden]{display:none}
+.photo .mono{font:700 1.5rem var(--serif);font-style:italic;color:var(--pink);letter-spacing:.02em}
+.facts{display:grid;gap:.15rem;font-size:.9rem;color:var(--mute);flex:1;min-width:11rem}
+.facts b{color:var(--navy)}
+
+/* EXTRA EFFECTS (JS adds the classes, so with no JS everything just shows) */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:0 50%;z-index:300;pointer-events:none}
+.top ul a.on{color:var(--rose-dark);box-shadow:0 2px 0 var(--rose)}
+.fx .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.fx .reveal.in{opacity:1;transform:none}
+.pills li{transition:transform .2s,border-color .2s}
+.pills li:hover{transform:translateY(-3px);border-color:var(--rose)}
+.card{position:relative;--mx:50%;--my:50%}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(217,79,112,.14),transparent 70%)}
+.card:hover::after{opacity:1}
+.fx-tilt .card{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0))}
+.fx-tilt .card:hover{--ty:-3px}
+
+/* CURSOR: only created on devices with a mouse */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:2000;border-radius:50%;opacity:0;transition:opacity .2s}
+.cur-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--rose)}
+.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--rose);display:grid;place-items:center;transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s}
+.cur-ring span{font:700 .62rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .15s}
+.cur-on .cur-dot,.cur-on .cur-ring{opacity:1}
+.cur-ring.link{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(217,79,112,.12)}
+.cur-ring.view{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--rose);border-color:var(--rose)}
+.cur-ring.view span{opacity:1}
+dialog .cur-ring,dialog .cur-dot{display:none}
+@media (prefers-reduced-motion:reduce){
+  .fx .reveal{opacity:1;transform:none;transition:none}
+  .pills li{transition:none}.pills li:hover{transform:none}
+  .progress{display:none}
+  .card::after{display:none}}
