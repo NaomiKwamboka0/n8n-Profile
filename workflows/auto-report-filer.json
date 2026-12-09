@@ -1,6 +1,7 @@
 {
   "title": "Auto Report Filer",
   "line": "Reads client reports in any format and files the data in the right sheet.",
+  "hitl": "A person checks the filed data in the sheet before anyone uses it.",
   "tools": [
     "Google Drive",
     "Google Sheets",
@@ -52,5 +53,7 @@
         "right place automatically."
       ]
     }
-  ]
+  ],
+  "image": "img/agents/auto-report-filer.jpg",
+  "imageAlt": "AI-generated photo of a desk with stacks of reports, a file organiser, a tablet and a laptop showing a spreadsheet"
 }

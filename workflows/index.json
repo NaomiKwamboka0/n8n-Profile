@@ -3,6 +3,7 @@
   "id": "african-films-tracker",
   "title": "African Films Tracker",
   "line": "Every Monday it finds new African feature films and adds them to a sheet.",
+  "hitl": "A person checks the new rows in \"Films data\" every Monday.",
   "tools": [
    "TMDb",
    "Wikidata",
@@ -77,6 +78,7 @@
   "id": "ai-cv-generator",
   "title": "AI CV Generator",
   "line": "Rewrites a rough CV with AI into a one page Word document.",
+  "hitl": "A person reads the CV before it is sent.",
   "tools": [
    "AI",
    "Word"
@@ -124,6 +126,7 @@
   "id": "auto-report-filer",
   "title": "Auto Report Filer",
   "line": "Reads client reports in any format and files the data in the right sheet.",
+  "hitl": "A person checks the filed data in the sheet before anyone uses it.",
   "tools": [
    "Google Drive",
    "Google Sheets",
@@ -178,13 +181,14 @@
     ]
    }
   ],
-  "image": "",
-  "imageAlt": ""
+  "image": "img/agents/auto-report-filer.jpg",
+  "imageAlt": "AI-generated photo of a desk with stacks of reports, a file organiser, a tablet and a laptop showing a spreadsheet"
  },
  {
   "id": "customer-holiday-messenger",
   "title": "Customer Holiday Messenger",
   "line": "Writes a personal WhatsApp message for each customer on Kenya holidays.",
+  "hitl": "The owner reviews the draft message before it is sent, and can edit it.",
   "tools": [
    "AI",
    "WhatsApp"
@@ -247,6 +251,7 @@
   "id": "film-revenue-reporter",
   "title": "Film Revenue Reporter",
   "line": "Reads a film contract, works out the split, and fills the revenue report.",
+  "hitl": "A person checks the report once the done message arrives, before it is shared.",
   "tools": [
    "Google Drive",
    "Google Sheets",
@@ -334,6 +339,7 @@
   "id": "flight-finder-and-alert",
   "title": "Flight Finder and Alert",
   "line": "Finds flights, picks the earliest, checks its status, and emails a summary.",
+  "hitl": "A person reads the summary email and picks the flight. Nothing is booked automatically.",
   "tools": [
    "Google Flights",
    "Email",
@@ -387,6 +393,7 @@
   "id": "invoice-inventory-sync",
   "title": "Invoice Inventory Sync",
   "line": "Matches invoices to products and never records the same one twice.",
+  "hitl": "A person checks the new inventory rows before they are used.",
   "tools": [
    "Google Drive",
    "Google Sheets"
@@ -437,6 +444,7 @@
   "id": "payment-reminder-bot",
   "title": "Payment Reminder Bot",
   "line": "Sends a WhatsApp payment reminder each morning, in the right tone.",
+  "hitl": "The owner reviews the draft reminder before it is sent, and can edit it.",
   "tools": [
    "WhatsApp",
    "Google Sheets"
@@ -490,6 +498,7 @@
   "id": "smart-invoice-currency-converter",
   "title": "Smart Invoice Currency Converter",
   "line": "Converts invoices to EUR using the exchange rate from the day paid.",
+  "hitl": "A person checks the EUR amounts before they go into a report.",
   "tools": [
    "Frankfurter API",
    "Google Sheets"
@@ -574,6 +583,7 @@
   "id": "whatsapp-invoice-sender",
   "title": "WhatsApp Invoice Sender",
   "line": "Sends a PDF invoice to the customer on WhatsApp after each sale.",
+  "hitl": "The owner reviews the draft before the invoice is sent, and can edit it.",
   "tools": [
    "WhatsApp",
    "Google Sheets"

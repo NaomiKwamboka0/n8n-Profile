@@ -27,6 +27,14 @@
     host.appendChild(im);
   }
 
+  // Human-in-the-loop (HITL): written in full, then where a person reviews the work
+  function hitlLine(text) {
+    var p = el('p', 'hitl');
+    p.appendChild(el('b', '', 'Human-in-the-loop (HITL): '));
+    p.appendChild(document.createTextNode(text));
+    return p;
+  }
+
   function card(item, i, kind, foot) {
     var li = el('li');
     var b = el('button', 'card');
@@ -37,6 +45,7 @@
         var body = el('div', 'body');
     body.appendChild(el('h3', '', item.title));
     if (item.line) body.appendChild(el('p', '', item.line));
+    if (kind === 'n8n' && item.hitl) body.appendChild(hitlLine(item.hitl));
     var f = el('div', 'foot');
     f.appendChild(el('span', '', foot || 'Read more'));
     if (kind === 'n8n') f.appendChild(el('span', 'stamp', 'Made in n8n'));
@@ -76,7 +85,11 @@
       (s.notes || []).forEach(function (n) { li.appendChild(el('span', '', n)); });
       steps.appendChild(li);
     });
-    show('dlg-steps-wrap', (item.steps || []).length > 0);
+    var hl = document.getElementById('dlg-hitl');
+    hl.textContent = '';
+    if (kind === 'n8n' && item.hitl) hl.appendChild(hitlLine(item.hitl));
+    hl.hidden = !(kind === 'n8n' && item.hitl);
+    show('dlg-steps-wrap', (item.steps || []).length > 0 || !hl.hidden);
     var act = document.getElementById('dlg-actions');
     act.textContent = '';
     var site = safeUrl(item.site || item.link), gh = safeUrl(item.github);
@@ -139,28 +152,8 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Business card: flips when the cursor moves onto it (mouse), and on click, tap or the Flip button
-  var bcard = document.getElementById('bcard'), bfront = document.getElementById('bfront'),
-      bback = document.getElementById('bback'), bflip = document.getElementById('bflip');
-  function setFlip(on) {
-    bcard.classList.toggle('flipped', on);
-    bfront.inert = on; bback.inert = !on;
-    bback.setAttribute('aria-hidden', on ? 'false' : 'true');
-    bfront.setAttribute('aria-hidden', on ? 'true' : 'false');
-    bflip.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  setFlip(false);
-  bflip.addEventListener('click', function () { setFlip(!bcard.classList.contains('flipped')); });
-  bcard.addEventListener('click', function (e) {
-    if (e.target.closest('a')) return;
-    setFlip(!bcard.classList.contains('flipped'));
-  });
+  // Business card: one face, no flip. The Print card button prints it.
   document.getElementById('bprint').addEventListener('click', function () { window.print(); });
-  if (mouse && !reduce) {
-    bcard.addEventListener('mouseenter', function () { setFlip(true); });
-    bcard.addEventListener('mouseleave', function () { setFlip(false); });
-  }
-
   if (!reduce) {
     // Scroll progress line + active nav link
     var bar = document.getElementById('progress');
