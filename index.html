@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B2447'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Georgia' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -49,17 +49,25 @@
           <p>At work I turned revenue data from more than 20 platforms into one app where every number traces back to its source.</p>
           <p>I spent four years teaching people to use computers, so I explain technical work in plain English and Kiswahili.</p>
         </div>
-        <aside class="about-card" aria-label="Quick facts">
-          <div class="photo">
-            <img src="images/naomi.jpg" alt="Naomi Kwamboka Onyancha" width="160" height="160" id="photo">
-            <span class="mono" id="photo-fallback" aria-hidden="true" hidden>NKO</span>
+        <aside class="bwrap" aria-label="Business card">
+          <div class="bcard" id="bcard">
+            <div class="bface bfront" id="bfront">
+              <div class="bmono" aria-hidden="true">NKO</div>
+              <ul class="bfacts">
+                <li>AI and full-stack engineer</li>
+                <li>Nairobi, Kenya</li>
+                <li>English and Kiswahili, fluent</li>
+                <li><a href="https://triqflowresults.com/" rel="noopener">TriqFlow Results</a></li>
+              </ul>
+            </div>
+            <div class="bface bback" id="bback" inert>
+              <div class="bbig" aria-hidden="true">NKO</div>
+              <p class="bname">Naomi Kwamboka Onyancha</p>
+              <p class="btag">I am a problem solver.</p>
+              <a class="blink" href="https://triqflowresults.com/" rel="noopener">TriqFlow Results</a>
+            </div>
           </div>
-          <ul class="facts">
-            <li><b>AI and full-stack engineer</b></li>
-            <li>Nairobi, Kenya</li>
-            <li>English and Kiswahili, fluent</li>
-            <li>Rushlake Media GmbH · <a href="https://triqflowresults.com/" rel="noopener">TriqFlow Results</a></li>
-          </ul>
+          <button class="bflip" id="bflip" type="button" aria-pressed="false">Flip the card</button>
         </aside>
       </div>
     </div>
