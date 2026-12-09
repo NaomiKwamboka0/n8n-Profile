@@ -224,8 +224,10 @@ dialog .cur-ring,dialog .cur-dot{display:none}
   .card:hover .art img,.card:focus-visible .art img{animation-duration:6s}
 }
 
-/* CAT: a small cat strolls along the bottom of the page. Off for reduced motion and print. */
-.cat{position:fixed;left:0;bottom:4px;width:84px;height:52px;z-index:30;pointer-events:none;animation:cat-walk 90s linear infinite;will-change:transform}
+/* CAT: walks in its own strip at the very bottom of the footer, below all text, so it never covers words.
+   Off for reduced motion and print. */
+.contact{padding-bottom:calc(1.6rem + 60px)}
+.contact .cat{position:absolute;left:0;bottom:4px;margin:0;max-width:none;width:84px;height:52px;z-index:30;pointer-events:none;animation:cat-walk 90s linear infinite;will-change:transform}
 .cat svg{display:block;overflow:visible}
 @keyframes cat-walk{
   0%{transform:translateX(-100px) scaleX(1)}
@@ -242,5 +244,5 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 @keyframes cat-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
 @keyframes cat-tail{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
 @keyframes cat-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.cat{display:none}}
+@media (prefers-reduced-motion:reduce){.cat{display:none}.contact{padding-bottom:1.6rem}}
 @media print{.cat{display:none!important}}
