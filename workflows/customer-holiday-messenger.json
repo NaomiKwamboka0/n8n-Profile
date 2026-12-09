@@ -1,7 +1,7 @@
 {
   "title": "Customer Holiday Messenger",
   "line": "Writes a personal WhatsApp message for each customer on Kenya holidays.",
-  "hitl": "",
+  "hitl": "The owner reviews the draft message before it is sent, and can edit it.",
   "tools": [
     "AI",
     "WhatsApp"

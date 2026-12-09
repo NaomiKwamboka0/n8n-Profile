@@ -1,7 +1,7 @@
 {
   "title": "WhatsApp Invoice Sender",
   "line": "Sends a PDF invoice to the customer on WhatsApp after each sale.",
-  "hitl": "",
+  "hitl": "The owner reviews the draft before the invoice is sent, and can edit it.",
   "tools": [
     "WhatsApp",
     "Google Sheets"
