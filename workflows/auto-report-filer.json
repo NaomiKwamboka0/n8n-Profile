@@ -1,6 +1,7 @@
 {
   "title": "Auto Report Filer",
   "line": "Reads client reports in any format and files the data in the right sheet.",
+  "hitl": "A person checks the filed data in the sheet before it is used.",
   "tools": [
     "Google Drive",
     "Google Sheets",

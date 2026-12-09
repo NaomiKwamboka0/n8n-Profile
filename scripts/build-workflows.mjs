@@ -26,7 +26,9 @@ for (const file of readdirSync(dir).sort()) {
   const imageAlt = w.imageAlt || meta.imageAlt || '';
   const problem = w.problem || meta.problem || '';
   const solution = w.solution || meta.solution || '';
-  list.push({ id: file.replace(/\.json$/, ''), title, line, tools, nodes, added, link, problem, solution, steps, image, imageAlt });
+  // Human-in-the-loop (HITL): one plain line on where a person reviews the work.
+  const hitl = w.hitl || meta.hitl || '';
+  list.push({ id: file.replace(/\.json$/, ''), title, line, hitl, tools, nodes, added, link, problem, solution, steps, image, imageAlt });
 }
 
 // Newest first (by "added" date), then A to Z.

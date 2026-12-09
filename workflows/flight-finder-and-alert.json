@@ -1,6 +1,7 @@
 {
   "title": "Flight Finder and Alert",
   "line": "Finds flights, picks the earliest, checks its status, and emails a summary.",
+  "hitl": "A person reads the summary email and chooses the flight. Nothing is booked automatically.",
   "tools": [
     "Google Flights",
     "Email",
