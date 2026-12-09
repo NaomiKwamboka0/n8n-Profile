@@ -1,0 +1,9 @@
+{
+  "title": "Payment Reminder Bot",
+  "line": "Sends a WhatsApp payment reminder each morning, in the right tone.",
+  "tools": [
+    "WhatsApp",
+    "Google Sheets"
+  ],
+  "nodes": 10
+}

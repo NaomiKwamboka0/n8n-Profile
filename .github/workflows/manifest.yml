@@ -1,0 +1,25 @@
+name: Update n8n works list
+on:
+  push:
+    branches: [main]
+    paths: ['workflows/*.json', '!workflows/index.json', 'scripts/build-workflows.mjs']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/build-workflows.mjs
+      - name: Commit the list if it changed
+        run: |
+          if [ -n "$(git status --porcelain workflows/index.json)" ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add workflows/index.json
+            git commit -m "Update n8n works list"
+            git push
+          fi

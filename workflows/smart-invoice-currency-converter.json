@@ -1,0 +1,9 @@
+{
+  "title": "Smart Invoice Currency Converter",
+  "line": "Converts invoices to EUR using the exchange rate from the day paid.",
+  "tools": [
+    "Frankfurter API",
+    "Google Sheets"
+  ],
+  "nodes": 23
+}

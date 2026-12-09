@@ -1,0 +1,7 @@
+[
+  { "id": "hatuacare", "title": "HatuaCare", "line": "Software for care.", "link": "", "image": "", "confirm": true },
+  { "id": "kardex", "title": "KARDEX", "line": "Ward records tool.", "link": "", "image": "", "confirm": true },
+  { "id": "hatua", "title": "Hatua (The Long View)", "line": "A long view of one problem.", "link": "", "image": "", "confirm": true },
+  { "id": "family-tv", "title": "Family TV", "line": "Family TV, built for the home.", "link": "", "image": "", "confirm": true },
+  { "id": "study-notes", "title": "Study Notes", "line": "Notes made for study.", "link": "", "image": "", "confirm": true }
+]
