@@ -1,5 +1,78 @@
 [
  {
+  "id": "african-films-tracker",
+  "title": "African Films Tracker",
+  "line": "Every Monday it finds new African feature films and adds them to a sheet.",
+  "tools": [
+   "TMDb",
+   "Wikidata",
+   "YouTube",
+   "Google Sheets"
+  ],
+  "nodes": null,
+  "added": "2026-12-09",
+  "link": "",
+  "problem": "",
+  "solution": "Every Monday at 08:00 (Nairobi), n8n looks for African feature films released or announced from 1 Jan 2024 to 31 Dec 2027. It checks three places, keeps only films that pass the rules, and adds the new ones to the \"Films data\" tab. It never changes or deletes a film already in the sheet. Every other tab is a formula over \"Films data\". It uses fixed rules only, with no AI guessing.",
+  "steps": [
+   {
+    "step": "Where it looks",
+    "notes": [
+     "TMDb: every sub-Saharan country, one search each, for films with a release date in the window. Gives cinema and festival films, runtime, genres.",
+     "Wikidata: films with a sub-Saharan origin country and a release date in the window. Gives films TMDb misses, and announced titles.",
+     "YouTube: 24 searches (Nollywood, Yoruba, Kenyan, Bongo, Zulu and more) for long videos uploaded in the last 8 days. Gives full movies uploaded to YouTube."
+    ]
+   },
+   {
+    "step": "How it decides: keep or drop",
+    "notes": [
+     "A film is added only if it passes every rule that applies to its source.",
+     "Already in the sheet (same TMDb, IMDb, Wikidata or YouTube id): skipped.",
+     "At least one sub-Saharan origin country is required. For YouTube it is found from the title, channel or description.",
+     "North Africa only (Algeria, Egypt, Libya, Morocco, Sudan, Tunisia, Western Sahara): dropped.",
+     "First release date must be inside 2024 to 2027. For TMDb it is the earliest date in any country. For YouTube the upload date must be 2024 or later.",
+     "Short film (runtime 40 minutes or less): dropped. YouTube videos must be 41 to 360 minutes.",
+     "Runtime not known: kept with the runtime left blank for TMDb and Wikidata, dropped for YouTube.",
+     "YouTube: trailer, series, episode, compilation or \"short film\" in the title is dropped. A title with a year before 2024 (an old film uploaded again) is dropped. Foreign films dubbed for Africa (DJ Afro, VJ and similar) are dropped. Arabic, Hindi, Thai, Chinese, Japanese or Korean titles are dropped. If the same title and channel is seen twice in a run, only the first is kept.",
+     "Wikidata: a film with no English, French or Portuguese name is dropped."
+    ]
+   },
+   {
+    "step": "How a film is labelled",
+    "notes": [
+     "Type: TV film or Documentary if the source says so, YouTube movie for YouTube, otherwise Feature film.",
+     "Release date: the earliest release date found. A 2023 festival film released in Nigeria in 2024 counts as 2023, so it is dropped.",
+     "Countries (YouTube): named only when the title, channel or description says so (\"Nollywood\", \"Kenyan\", Swahili words). If it only says \"African\", the country shows \"Africa (country not stated)\".",
+     "Status: the Film list tab says Upcoming if the date is in the future, otherwise Released."
+    ]
+   },
+   {
+    "step": "How two sources are merged",
+    "notes": [
+     "The same film from two sources becomes one row when they share a TMDb, IMDb or Wikidata id, or the same title and year.",
+     "The row lists both sources and fills a blank runtime, genres or countries from the second source.",
+     "YouTube films are never merged by title alone, because many have generic names."
+    ]
+   },
+   {
+    "step": "How to know it worked",
+    "notes": [
+     "Open the Runs tab. Each run adds one row: how many new films, how many from each source, and Problems.",
+     "Problems says None when every source answered. If a source fails, the run still finishes with the other sources, and Problems names the one that failed and why."
+    ]
+   },
+   {
+    "step": "What it will not do",
+    "notes": [
+     "It will not post, email or message anyone.",
+     "It will not remove films when a rule changes. Old rows stay until you delete them.",
+     "It cannot see YouTube uploads older than 8 days. If a run is missed, run it manually twice or raise the look-back in the Settings step."
+    ]
+   }
+  ],
+  "image": ""
+ },
+ {
   "id": "ai-cv-generator",
   "title": "AI CV Generator",
   "line": "Rewrites a rough CV with AI into a one page Word document.",

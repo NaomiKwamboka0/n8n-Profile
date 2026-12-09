@@ -39,6 +39,7 @@
     if (item.line) body.appendChild(el('p', '', item.line));
     var f = el('div', 'foot');
     f.appendChild(el('span', '', foot || 'Read more'));
+    if (kind === 'n8n') f.appendChild(el('span', 'stamp', 'Made in n8n'));
     var o = el('span', 'open', '↗');
     o.setAttribute('aria-hidden', 'true');
     f.appendChild(o);
@@ -55,7 +56,7 @@
     lastFocus = opener;
     var host = document.getElementById('dlg-art');
     host.textContent = ''; art(host, item, 'c' + ((i % 4) + 1)); host.className = (host.className.indexOf('art') === 0 ? 'dlg-art' : 'dlg-bar') + ' ' + host.className.split(' ').pop();
-    document.getElementById('dlg-kicker').textContent = kind === 'n8n' ? 'n8n work' : 'Project';
+    document.getElementById('dlg-kicker').textContent = kind === 'n8n' ? 'AI agent' : 'Project';
     document.getElementById('dlg-title').textContent = item.title;
     document.getElementById('dlg-line').textContent = item.line || '';
     var tools = document.getElementById('dlg-tools');
@@ -82,6 +83,7 @@
     if (site) { var a1 = el('a', 'btn dark', 'Open site'); a1.href = site; a1.rel = 'noopener'; act.appendChild(a1); }
     if (gh) { var a2 = el('a', 'btn line', 'GitHub'); a2.href = gh; a2.rel = 'noopener'; act.appendChild(a2); }
     act.hidden = !(site || gh);
+    document.getElementById('dlg-stamp').hidden = kind !== 'n8n';
     dlg.showModal();
     document.body.classList.add('lock');
     dlg.scrollTop = 0;
@@ -130,7 +132,7 @@
     items.forEach(function (w, i) {
       ul.appendChild(card(w, i, 'n8n', w.nodes ? w.nodes + ' steps' : 'How it works'));
     });
-    status.textContent = items.length + ' n8n works';
+    status.textContent = items.length + ' AI agents, all made in n8n';
   }).catch(function () { status.textContent = 'The n8n list could not load.'; });
 
   // ---------- Effects (all off for reduced motion; cursor only for a real mouse) ----------
