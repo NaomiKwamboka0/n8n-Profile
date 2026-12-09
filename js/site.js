@@ -155,6 +155,7 @@
     if (e.target.closest('a')) return;
     setFlip(!bcard.classList.contains('flipped'));
   });
+  document.getElementById('bprint').addEventListener('click', function () { window.print(); });
   if (mouse && !reduce) {
     bcard.addEventListener('mouseenter', function () { setFlip(true); });
     bcard.addEventListener('mouseleave', function () { setFlip(false); });
