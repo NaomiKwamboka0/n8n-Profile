@@ -186,16 +186,10 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 .bfname{font:600 6.4cqw/1 "Cormorant Garamond",Georgia,serif;color:var(--bink);letter-spacing:.01em}
 .brule{display:block;width:11cqw;height:.55cqw;margin:1.5cqw 0 1.6cqw;background:linear-gradient(90deg,var(--gold-dark),var(--gold-soft))}
 .btitle{font:600 2.6cqw/1.25 Inter,sans-serif;color:var(--bink);margin-bottom:1.3cqw}
-.btagline{font:italic 500 2.75cqw/1.3 "Cormorant Garamond",Georgia,serif;color:var(--bink-soft);margin-bottom:2.4cqw}
-.bcontact{display:grid;gap:1.3cqw}
-.bcontact li{display:flex;align-items:center;gap:1.6cqw;font:500 2.25cqw/1 Inter,sans-serif;color:var(--bink)}
-.bcontact a{color:var(--bink);text-decoration:none}
-.bcontact a:hover{color:var(--gold-dark);text-decoration:underline;text-underline-offset:.4cqw}
-.bico{flex:none;width:4.6cqw;height:4.6cqw;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-soft),var(--gold-dark));color:#fff;font:700 2cqw/1 Inter,sans-serif}
-.bico svg{width:2.6cqw;height:2.6cqw}
+.btagline{font:italic 500 3.1cqw/1.3 "Cormorant Garamond",Georgia,serif;color:var(--bink-soft)}
 .bside{position:absolute;right:0;top:4.2cqw;bottom:3.6cqw;width:34cqw;border-left:.3cqw dashed rgba(139,105,20,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 3cqw;text-align:center}
-.bring{position:absolute;top:0;right:3.6cqw;width:7.2cqw;height:7.2cqw;border:.3cqw solid var(--gold-dark);border-radius:50%;display:grid;place-items:center;font:600 2.3cqw/1 "Cormorant Garamond",Georgia,serif;color:var(--gold-dark);background:rgba(255,250,240,.5)}
-.bqr{position:relative;width:19cqw;height:19cqw;padding:1.1cqw;margin-top:5cqw;background:#fff;border-radius:.6cqw}
+.bring{position:absolute;top:0;right:2.6cqw;width:10.4cqw;height:10.4cqw;border:.3cqw solid var(--gold-dark);border-radius:50%;display:grid;place-items:center;font:600 2.4cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:var(--gold-dark);background:rgba(255,250,240,.5)}
+.bqr{position:relative;width:19cqw;height:19cqw;padding:1.1cqw;margin-top:8cqw;background:#fff;border-radius:.6cqw}
 .bqr svg{display:block;width:100%;height:100%}
 .bqr i{position:absolute;width:3cqw;height:3cqw;border:.35cqw solid var(--gold)}
 .bqr i:nth-child(1){left:-.6cqw;top:-.6cqw;border-right:0;border-bottom:0}
@@ -209,12 +203,13 @@ dialog .cur-ring,dialog .cur-dot{display:none}
 .bback .bin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5cqw 6cqw}
 .bback::before,.bback::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:84%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dark),transparent)}
 .bback::before{top:3.4cqw}.bback::after{bottom:3.4cqw}
-.bbig{font:600 14cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold-soft),var(--gold-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1.2cqw}
+.bbig{font:600 12cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold-soft),var(--gold-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1.2cqw}
 .bname{font:600 3.2cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--bink);margin-bottom:2.6cqw}
-.bquote{margin:0;max-width:70cqw}
+.bquote{margin:0;max-width:78cqw;position:relative}
+.bmark{display:block;font:600 6cqw/.7 "Cormorant Garamond",Georgia,serif;color:var(--gold);height:3cqw}
 .bquote p{font:italic 500 3.5cqw/1.3 "Cormorant Garamond",Georgia,serif;color:var(--bink)}
 .bquote footer{margin-top:1.2cqw;font:600 1.85cqw/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark)}
-.bslot{margin-top:2cqw;max-width:70cqw;font:400 2.1cqw/1.3 Inter,sans-serif;color:var(--bink-soft)}
+.bslot{margin-top:2.4cqw;padding-top:2cqw;max-width:78cqw;border-top:1px solid rgba(139,105,20,.45);font:600 2cqw/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bink)}
 .bslot:empty{display:none}
 /* buttons */
 .bbtns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
